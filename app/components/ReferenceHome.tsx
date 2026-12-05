@@ -5,7 +5,8 @@ import StorefrontPieces from "./StorefrontPieces";
 import Link from "next/link";
 import ReferenceArtwork from "./ReferenceArtwork";
 import CollectionRotation from "./CollectionRotation";
-import { ChristmasTree, HangingBaubles, SaleSeal, Snowflake } from "./ChristmasArt";
+import { ChristmasTree, SaleSeal, Snowflake } from "./ChristmasArt";
+import ChristmasStage from "./ChristmasStage";
 import OccasionCountdown from "./OccasionCountdown";
 import { useOccasion } from "../context/OccasionContext";
 
@@ -22,18 +23,23 @@ export default function ReferenceHome() {
   const occasion = useOccasion();
   const xmas = occasion?.theme === "christmas";
   return <div className={xmas ? "ed4-page ed4-xmas" : "ed4-page"} lang="en" dir="ltr">
-    <section id={xmas ? "occasion" : undefined} className="ed4-hero" aria-labelledby="ed4-title">
-      <div className="ed4-portrait"><ReferenceArtwork region="hero" label="NAPD monochrome jewelry editorial portrait" />{xmas && <SaleSeal ar={ar} className="xm-seal" />}</div>
-      {xmas && occasion ? <div className="ed4-copy">
-        <span aria-hidden="true" className="ed4-snow" />
-        <HangingBaubles className="xm-baubles" />
-        <span className="ed4-eyebrow">NAPD <i>✦</i> CHRISTMAS {occasion.occasion_date.slice(0, 4)}</span>
-        <h1 id="ed4-title"><span>SILVER</span><span>UNDER THE</span><span>TREE</span></h1>
-        <p lang={lang} dir={ar ? "rtl" : "ltr"}>{ar ? <>هدية الكريسماس من نبض.<br />فضة ومويسانيت، بتضل معها طول العمر.</> : <>The Christmas gift from NAPD.<br />Silver and moissanite, kept for a lifetime.</>}</p>
-        <OccasionCountdown occasion={occasion} variant="inline" className="ed4-xmas-count" />
-        <Link href="#pieces" className="ed4-shop-button">{ar ? "تسوّقي عروض الكريسماس" : "Shop the Christmas sale"}</Link>
-      </div> : <div className="ed4-copy"><span className="ed4-eyebrow">NAPD / STERLING SILVER 925</span><h1 id="ed4-title"><span>SILVER</span><span>LIVES</span><span>BOLDER</span></h1><p lang={lang} dir={ar ? "rtl" : "ltr"}>{ar ? <>فضة ومويسانيت.<br />تفاصيل بتشبهك، لكل يوم.</> : <>Everyday pieces.<br />A little more you.</>}</p><Link href="#pieces" className="ed4-shop-button">{ar ? "اكتشفي القطع" : "Discover the pieces"}</Link></div>}
-    </section>
+    {xmas && occasion ? <section id="occasion" className="xm-stage" aria-labelledby="ed4-title">
+      <ChristmasStage className="xm-canvas" />
+      <span aria-hidden="true" className="xm-snowbank" />
+      <SaleSeal ar={ar} className="xm-seal" />
+      <div className="xm-stage-copy" dir={ar ? "rtl" : "ltr"} lang={lang}>
+        <span className="xm-kicker">NAPD JEWELS · {occasion.occasion_date.slice(0, 4)}</span>
+        <span className="xm-script" lang="en" dir="ltr">Merry Christmas</span>
+        <h1 id="ed4-title">{ar ? "هدايا الكريسماس" : "THE CHRISTMAS EDIT"}</h1>
+        <p>{ar ? "فضة ومويسانيت بأسعار الكريسماس. هدية بتلمع، وبتضل معها طول العمر." : "Silver and moissanite at Christmas prices. A gift that shines, kept for a lifetime."}</p>
+        <OccasionCountdown occasion={occasion} variant="inline" className="xm-stage-count" />
+        <div className="xm-stage-actions"><Link href="#pieces" className="xm-pill">{ar ? "تسوّقي العروض" : "SHOP THE SALE"}</Link><a href="https://wa.me/972593255260" target="_blank" rel="noopener noreferrer" className="xm-pill xm-pill--ghost">{ar ? "اطلبي على واتساب" : "ORDER ON WHATSAPP"}</a></div>
+        <span className="xm-hint" aria-hidden="true">{ar ? "حرّكي الماوس أو المسي الشاشة ✦" : "MOVE OR TAP ✦"}</span>
+      </div>
+    </section> : <section className="ed4-hero" aria-labelledby="ed4-title">
+      <div className="ed4-portrait"><ReferenceArtwork region="hero" label="NAPD monochrome jewelry editorial portrait" /></div>
+      <div className="ed4-copy"><span className="ed4-eyebrow">NAPD / STERLING SILVER 925</span><h1 id="ed4-title"><span>SILVER</span><span>LIVES</span><span>BOLDER</span></h1><p lang={lang} dir={ar ? "rtl" : "ltr"}>{ar ? <>فضة ومويسانيت.<br />تفاصيل بتشبهك، لكل يوم.</> : <>Everyday pieces.<br />A little more you.</>}</p><Link href="#pieces" className="ed4-shop-button">{ar ? "اكتشفي القطع" : "Discover the pieces"}</Link></div>
+    </section>}
     <nav id="collection" className="ed4-collection-strip" aria-label="Shop by collection">{COLLECTIONS.map(({ ar: nameAr, name, href, region, category }) => <Link href={href} key={region} className="ed4-collection-link"><div className="ed4-collection-photo"><CollectionRotation category={category} label={ar ? nameAr : name} /></div><span lang={lang}>{ar ? nameAr : name}</span></Link>)}</nav>
     {xmas && occasion && <section className="xm-band" dir={ar ? "rtl" : "ltr"} lang={lang} aria-labelledby="xm-band-title">
       <span aria-hidden="true" className="xm-stripe" />

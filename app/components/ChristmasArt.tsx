@@ -1,37 +1,6 @@
 /* Line-drawn Christmas pieces for the home page, in red, white and black.
    All decorative: hidden from screen readers. */
 
-const BAUBLES = [
-  { x: 20, len: 38, r: 11, fill: "#b3121f" },
-  { x: 78, len: 62, r: 8, fill: "#f6f3f0" },
-  { x: 150, len: 26, r: 13, fill: "#0e0c0c" },
-  { x: 222, len: 54, r: 9, fill: "#b3121f" },
-  { x: 280, len: 32, r: 8, fill: "#f6f3f0" },
-];
-
-/** Baubles hanging on silver threads from the top edge, swaying slowly. */
-export function HangingBaubles({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 300 96" aria-hidden="true" focusable="false">
-      {BAUBLES.map((b, i) => (
-        <g key={i} className="xm-sway" style={{ transformOrigin: `${b.x}px 0px`, animationDelay: `${i * -1.3}s` }}>
-          <line x1={b.x} y1="0" x2={b.x} y2={b.len} stroke="#cfcfcf" strokeWidth="0.8" />
-          <rect x={b.x - 3.5} y={b.len - 1} width="7" height="5" rx="1" fill="#c8c8c8" />
-          <circle cx={b.x} cy={b.len + 4 + b.r} r={b.r} fill={b.fill} stroke="#d9d9d9" strokeWidth="0.8" />
-          <path
-            d={`M${b.x - b.r} ${b.len + 4 + b.r}h${b.r * 2}`}
-            stroke={b.fill === "#f6f3f0" ? "#b3121f" : "#f6f3f0"}
-            strokeWidth="1"
-            strokeDasharray="1.5 2.5"
-            opacity="0.9"
-          />
-          <ellipse cx={b.x - b.r * 0.35} cy={b.len + 4 + b.r * 0.6} rx={b.r * 0.22} ry={b.r * 0.32} fill="#fff" opacity="0.55" />
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 const TREE_BALLS: [number, number, string][] = [
   [100, 62, "#b3121f"], [86, 88, "#ffffff"], [118, 96, "#b3121f"], [74, 122, "#b3121f"],
   [104, 128, "#ffffff"], [130, 134, "#b3121f"], [62, 160, "#ffffff"], [92, 164, "#b3121f"],
