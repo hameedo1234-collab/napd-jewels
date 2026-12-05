@@ -123,28 +123,29 @@ html[data-occasion="womens_day"] {
   --c-velvet-dark: 14 9 22;
 }
 html[data-occasion="christmas"] {
-  --c-ink: 18 48 40;
-  --c-deep: 10 28 23;
-  --c-gold: 201 160 69;
-  --c-goldsoft: 226 204 142;
-  --c-ivory: 251 248 240;
-  --c-emerald: 20 70 56;
-  --c-muted: 92 108 100;
-  --c-bronze: 140 104 40;
-  --c-paper: 243 238 226;
-  --c-accent: 168 44 52;
-  --c-velvet-light: 40 98 80;
-  --c-velvet-dark: 4 14 11;
-  --foil-1: #9a7a32;
-  --foil-2: #f0dc9c;
-  --foil-3: #c9a045;
-  --foil-4: #fff4d0;
-  --foil-5: #87692a;
-  --foil-6: #e2cc8e;
-  --foil-d1: #6b5222;
-  --foil-d2: #8c6a2a;
-  --foil-d3: #c4a050;
-  --foil-d4: #574215;
+  /* red, white and black, with silver as the metal */
+  --c-ink: 20 17 17;
+  --c-deep: 12 10 10;
+  --c-gold: 168 22 34;
+  --c-goldsoft: 236 230 226;
+  --c-ivory: 252 250 248;
+  --c-emerald: 120 14 24;
+  --c-muted: 106 100 100;
+  --c-bronze: 120 14 24;
+  --c-paper: 246 242 240;
+  --c-accent: 190 24 38;
+  --c-velvet-light: 120 18 28;
+  --c-velvet-dark: 10 6 6;
+  --foil-1: #9c9c9c;
+  --foil-2: #f4f4f4;
+  --foil-3: #c4c4c4;
+  --foil-4: #ffffff;
+  --foil-5: #8a8a8a;
+  --foil-6: #dcdcdc;
+  --foil-d1: #5e5e5e;
+  --foil-d2: #7a7a7a;
+  --foil-d3: #b8b8b8;
+  --foil-d4: #4a4a4a;
 }
 html[data-occasion="ramadan"] {
   --c-ink: 18 36 58;

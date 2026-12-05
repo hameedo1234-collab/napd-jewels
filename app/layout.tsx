@@ -10,7 +10,7 @@ import { CartProvider } from "./context/CartContext";
 import { LangProvider } from "./context/LangContext";
 import { OccasionProvider } from "./context/OccasionContext";
 import { supabase } from "@/lib/supabase";
-import { OCCASION_COLUMNS, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
+import { OCCASION_COLUMNS, builtInOccasion, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
 import { cookies, headers } from "next/headers";
 import { detectLang, LANG_COOKIE } from "@/lib/i18n";
 
@@ -95,18 +95,19 @@ export const metadata: Metadata = {
 
 /** The occasion whose storefront window includes today, if any. Never blocks the page. */
 async function currentOccasion(): Promise<Occasion | null> {
+  const today = todayInPalestine();
   try {
-    const today = todayInPalestine();
     const { data, error } = await supabase
       .from("occasions")
       .select(OCCASION_COLUMNS)
       .eq("site_enabled", true)
       .lte("site_from", today)
       .gte("site_to", today);
-    if (error || !data) return null;
-    return pickOccasion(data as Occasion[], today);
+    if (error || !data) return builtInOccasion(today);
+    // the CRM's occasions win; Christmas still shows in December without a row
+    return pickOccasion(data as Occasion[], today) ?? builtInOccasion(today);
   } catch {
-    return null;
+    return builtInOccasion(today);
   }
 }
 

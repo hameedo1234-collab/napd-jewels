@@ -127,16 +127,12 @@ export function roman(n: number) {
   return out;
 }
 
-/**
- * A built-in occasion for `?occasion=` previews when the CRM has no row for it
- * yet, so the look can be reviewed before the dates are entered.
- */
-export function previewFallback(preview: string, today = todayInPalestine()): Occasion | null {
-  if (preview !== "christmas") return null;
+/** Christmas as a built-in occasion (1–26 December), used when the CRM has no row. */
+export function builtInChristmas(today = todayInPalestine()): Occasion {
   const year = Number(today.slice(0, 4));
   return {
     slug: "christmas",
-    name_ar: "الكريسماس",
+    name_ar: "عيد الميلاد المجيد",
     name_en: "Christmas",
     theme: "christmas",
     occasion_date: `${year}-12-25`,
@@ -150,4 +146,18 @@ export function previewFallback(preview: string, today = todayInPalestine()): Oc
     subline_en: null,
     cta_href: "/#pieces",
   };
+}
+
+/** The built-in occasion live today, if any (only Christmas for now). */
+export function builtInOccasion(today = todayInPalestine()): Occasion | null {
+  const o = builtInChristmas(today);
+  return o.site_from <= today && o.site_to >= today ? o : null;
+}
+
+/**
+ * A built-in occasion for `?occasion=` previews when the CRM has no row for it
+ * yet, so the look can be reviewed before the dates are entered.
+ */
+export function previewFallback(preview: string, today = todayInPalestine()): Occasion | null {
+  return preview === "christmas" ? builtInChristmas(today) : null;
 }

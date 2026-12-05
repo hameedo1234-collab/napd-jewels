@@ -143,32 +143,80 @@ html[lang] .napd-clean-tile h3 { font-family:var(--font-instrument),var(--font-a
 @media(max-width:767px) { .napd-clean-collections {padding:40px 20px}.napd-clean-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px} }
 @media(prefers-reduced-motion:reduce) { .napd-rotation-image { transition:none; } }
 
-/* Christmas: the home hero takes a pine, gold and berry dress while the
-   `christmas` occasion is live (or previewed with ?occasion=christmas). */
+/* Christmas (red, white and black): dresses the home page while the
+   `christmas` occasion is live, or with ?occasion=christmas. */
 .ed4-ribbon-wrap { width:calc(100% - 48px);max-width:1440px;margin:24px auto 0; }
-.ed4-ribbon-wrap + .ed4-info-band { margin-top:0; }
-.ed4-xmas { background:#f7f3ea; }
-.ed4-xmas .ed4-hero { background:#11271f; }
-.ed4-xmas .ed4-copy { position:relative;overflow:hidden;color:#f7f1e3;background:radial-gradient(120% 90% at 50% 0%,#1b3a2e 0%,#11271f 60%,#0b1b15 100%); }
-.ed4-xmas .ed4-copy > :not(.ed4-snow) { position:relative; }
-.ed4-xmas .ed4-eyebrow { color:#d9b867; }
+.ed4-ribbon-wrap + .ed4-info-band { margin-top:0;background:#b3121f; }
+.ed4-xmas { background:#fbf9f7; }
+.ed4-xmas .ed4-hero { background:#0e0c0c; }
+.ed4-xmas .ed4-portrait { position:relative;outline:1px solid #b3121f;outline-offset:-10px;aspect-ratio:auto;height:100%;min-height:clamp(220px,36vw,560px); }
+.ed4-xmas .ed4-copy { position:relative;overflow:hidden;color:#f6f3f0;padding:clamp(96px,10vw,150px) 12px clamp(28px,3vw,44px);background:radial-gradient(90% 70% at 50% 110%,#5a0a12 0%,#250708 45%,#0e0c0c 100%); }
+.ed4-xmas .ed4-copy::after { content:"";position:absolute;inset:12px;border:1px solid #f6f3f033;pointer-events:none; }
+.ed4-xmas .ed4-copy > :not(.ed4-snow):not(.xm-baubles) { position:relative; }
+.xm-baubles { position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(92%,460px);height:auto;pointer-events:none; }
+.xm-sway { animation:xm-sway 6s ease-in-out infinite alternate; }
+@keyframes xm-sway { from { transform:rotate(-2.5deg); } to { transform:rotate(2.5deg); } }
+.ed4-xmas .ed4-copy .ed4-eyebrow { color:#f6f3f0;letter-spacing:.3em; }
+.ed4-xmas .ed4-copy .ed4-eyebrow i { color:#e2323f;font-style:normal;padding-inline:6px; }
 .ed4-xmas .ed4-copy .ed4-eyebrow { margin-bottom:18px; }
-.ed4-xmas-star { width:34px;height:34px;color:#d9b867;margin-bottom:14px; }
-.ed4-xmas .ed4-copy h1 span:nth-child(2) { color:#d9b867;font-style:italic; }
-.ed4-xmas-count { font:400 11px/1.6 var(--font-instrument),var(--font-ar-sans),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f7f1e3cc;margin:-6px 0 22px; }
-.ed4-xmas .ed4-shop-button { background:#a3222f;border-color:#d9b867;color:#fff; }
-.ed4-xmas .ed4-shop-button:hover { background:#f7f1e3;color:#11271f; }
-.ed4-xmas .ed4-portrait { box-shadow:inset 0 0 0 1px #d9b86766; }
-.ed4-xmas .ed4-collection-link > span { color:#11271f; }
-.ed4-xmas .ed4-collection-link:hover > span { color:#a3222f; }
-.ed4-snow { position:absolute;inset:-40% 0 0;pointer-events:none;opacity:.55;
+html[lang] .ed4-xmas .ed4-copy h1 { font-size:clamp(30px,4.4vw,66px);line-height:1; }
+html[lang] .ed4-xmas .ed4-copy > p { margin:18px 0; }
+.ed4-xmas .ed4-copy h1 span:nth-child(2) { color:#e2323f;font-style:italic; }
+.ed4-xmas-count { font:400 11px/1.6 var(--font-instrument),var(--font-ar-sans),sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f6f3f0cc;margin:-6px 0 22px;padding:6px 14px;border-block:1px solid #f6f3f033; }
+.ed4-xmas .ed4-shop-button { background:#b3121f;border-color:#b3121f;color:#fff;box-shadow:0 0 0 4px #0e0c0c,0 0 0 5px #f6f3f066; }
+.ed4-xmas .ed4-shop-button:hover { background:#fff;color:#0e0c0c;border-color:#fff; }
+.ed4-xmas .ed4-collection-link > span { color:#0e0c0c; }
+.ed4-xmas .ed4-collection-link:hover > span { color:#b3121f; }
+.ed4-xmas .ed4-collection-photo { outline:1px solid #b3121f33;outline-offset:-6px; }
+.ed4-snow { position:absolute;inset:-40% 0 0;pointer-events:none;opacity:.6;
   background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 32% 64%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 58% 30%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 76% 72%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 88% 12%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 44% 88%,#fff 50%,transparent 51%);
-  background-size:260px 260px;animation:ed4-snow 22s linear infinite; }
+  background-size:220px 220px;animation:ed4-snow 22s linear infinite; }
 @keyframes ed4-snow { to { transform:translateY(40%); } }
+/* the turning sale seal on the photo */
+.xm-seal { position:absolute;bottom:6%;inset-inline-end:5%;width:clamp(74px,9vw,128px);aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 6px 14px #0006); }
+.xm-seal-ring { position:absolute;inset:0;width:100%;height:100%;animation:xm-turn 28s linear infinite;font-family:var(--font-instrument),var(--font-ar-sans),sans-serif; }
+.xm-seal-flake { position:relative;width:34%;height:34%;color:#f6f3f0; }
+@keyframes xm-turn { to { transform:rotate(360deg); } }
+/* the Christmas band under the collections */
+.xm-band { margin-top:12px;background:#0e0c0c;color:#f6f3f0;font-family:var(--font-instrument),var(--font-ar-sans),sans-serif;position:relative;overflow:hidden; }
+.xm-band::before { content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 25% 60%,#3a080c 0%,transparent 70%);pointer-events:none; }
+.xm-stripe { display:block;height:10px;background:repeating-linear-gradient(-45deg,#b3121f 0 10px,#f6f3f0 10px 20px); }
+.xm-band-inner { position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4%;padding:clamp(28px,4vw,56px) 6%; }
+.xm-tree { width:100%;max-width:300px;justify-self:center;height:auto; }
+.xm-twinkle { animation:xm-twinkle 2.6s ease-in-out infinite; }
+@keyframes xm-twinkle { 50% { transform:scale(1.12);opacity:.85; } }
+.xm-band-eyebrow { display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:#e2323f; }
+.xm-flake { width:14px;height:14px;color:#f6f3f0; }
+html[lang] .xm-band h2 { font-family:var(--font-instrument),var(--font-ar-sans),sans-serif;font-weight:400;font-size:clamp(30px,4vw,58px);line-height:1.1;letter-spacing:-.03em !important;margin:14px 0; }
+.xm-band[lang="ar"] h2 { font-family:var(--font-ar-sans),sans-serif !important; }
+.xm-band p { max-width:46ch;font-size:14px;line-height:1.9;color:#f6f3f0cc; }
+.xm-band-meta { display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#f6f3f0b3; }
+.xm-band-meta > span[aria-hidden] { color:#e2323f; }
+.xm-band-count { color:#fff; }
+.xm-band-button { display:inline-flex;align-items:center;min-height:48px;padding:0 30px;border:1px solid #f6f3f0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s; }
+.xm-band-button:hover { background:#f6f3f0;color:#0e0c0c; }
+/* Christmas sale tag on reduced pieces, every page */
+.xm-tag { display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;background:#b3121f;color:#fff;font:500 9.5px/1 var(--font-instrument),var(--font-ar-sans),sans-serif;letter-spacing:.14em;box-shadow:0 4px 10px #b3121f40;z-index:2; }
+.xm-tag[lang="ar"] { letter-spacing:0;font-size:10.5px; }
+.xm-tag::after { content:"";position:absolute;inset-inline-start:0;top:100%;border-top:5px solid #6d0a12;border-inline-start:5px solid transparent; }
+.xm-tag-flake { width:12px;height:12px; }
+.xm-tag-pct { padding-inline-start:6px;margin-inline-start:2px;border-inline-start:1px solid #ffffff66;font-weight:600; }
 @media(max-width:767px) {
   .ed4-ribbon-wrap { width:calc(100% - 24px);margin-top:12px; }
-  .ed4-xmas-star { width:18px;height:18px;margin-bottom:4px; }
-  .ed4-xmas .ed4-copy .ed4-eyebrow { margin-bottom:6px;font-size:7px; }
-  .ed4-xmas-count { font-size:7px;margin:0 0 6px;letter-spacing:.1em; }
+  .ed4-xmas .ed4-copy { padding:78px 4px 14px; }
+  html[lang] .ed4-xmas .ed4-copy h1 { font-size:clamp(20px,6vw,40px); }
+  html[lang] .ed4-xmas .ed4-copy > p { font-size:12px;line-height:1.6;margin:8px 0; }
+  .ed4-xmas .ed4-copy::after { inset:5px; }
+  .xm-baubles { width:96%; }
+  .ed4-xmas .ed4-copy .ed4-eyebrow { margin-bottom:6px;font-size:7px;letter-spacing:.14em; }
+  .ed4-xmas-count { font-size:7px;margin:0 0 6px;padding:3px 6px;letter-spacing:.08em; }
+  .ed4-xmas .ed4-shop-button { box-shadow:none; }
+  .xm-seal { width:62px;bottom:5%; }
+  .xm-band-inner { grid-template-columns:1fr;text-align:center;justify-items:center;gap:18px; }
+  .xm-tree { max-width:170px; }
+  .xm-band p { margin-inline:auto; }
+  .xm-band-meta { justify-content:center; }
+  .xm-tag { padding:4px 7px 4px 6px;font-size:8.5px;gap:4px; }
+  .xm-tag[lang="ar"] { font-size:9.5px; }
 }
-@media(prefers-reduced-motion:reduce) { .ed4-snow { animation:none; } }
+@media(prefers-reduced-motion:reduce) { .ed4-snow,.xm-sway,.xm-seal-ring,.xm-twinkle { animation:none; } }
