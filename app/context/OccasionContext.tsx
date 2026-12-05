@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
-import { OCCASION_COLUMNS, type Occasion } from "@/lib/occasion";
+import { OCCASION_COLUMNS, previewFallback, type Occasion } from "@/lib/occasion";
 
 const OccasionContext = createContext<Occasion | null>(null);
 
@@ -25,7 +25,10 @@ export function OccasionProvider({ initial, children }: { initial: Occasion | nu
       .order("occasion_date")
       .limit(1)
       .then(({ data }) => {
-        if (!cancelled && data?.[0]) setOccasion(data[0] as Occasion);
+        if (cancelled) return;
+        // No row yet (e.g. Christmas not added in the CRM): show the built-in look.
+        const row = (data?.[0] as Occasion | undefined) ?? previewFallback(preview);
+        if (row) setOccasion(row);
       });
     return () => {
       cancelled = true;

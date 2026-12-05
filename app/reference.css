@@ -142,3 +142,33 @@ html[lang] .napd-clean-tile h3 { font-family:var(--font-instrument),var(--font-a
 .napd-clean-tile:focus-visible { outline:2px solid #171717;outline-offset:5px; }
 @media(max-width:767px) { .napd-clean-collections {padding:40px 20px}.napd-clean-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px} }
 @media(prefers-reduced-motion:reduce) { .napd-rotation-image { transition:none; } }
+
+/* Christmas: the home hero takes a pine, gold and berry dress while the
+   `christmas` occasion is live (or previewed with ?occasion=christmas). */
+.ed4-ribbon-wrap { width:calc(100% - 48px);max-width:1440px;margin:24px auto 0; }
+.ed4-ribbon-wrap + .ed4-info-band { margin-top:0; }
+.ed4-xmas { background:#f7f3ea; }
+.ed4-xmas .ed4-hero { background:#11271f; }
+.ed4-xmas .ed4-copy { position:relative;overflow:hidden;color:#f7f1e3;background:radial-gradient(120% 90% at 50% 0%,#1b3a2e 0%,#11271f 60%,#0b1b15 100%); }
+.ed4-xmas .ed4-copy > :not(.ed4-snow) { position:relative; }
+.ed4-xmas .ed4-eyebrow { color:#d9b867; }
+.ed4-xmas .ed4-copy .ed4-eyebrow { margin-bottom:18px; }
+.ed4-xmas-star { width:34px;height:34px;color:#d9b867;margin-bottom:14px; }
+.ed4-xmas .ed4-copy h1 span:nth-child(2) { color:#d9b867;font-style:italic; }
+.ed4-xmas-count { font:400 11px/1.6 var(--font-instrument),var(--font-ar-sans),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f7f1e3cc;margin:-6px 0 22px; }
+.ed4-xmas .ed4-shop-button { background:#a3222f;border-color:#d9b867;color:#fff; }
+.ed4-xmas .ed4-shop-button:hover { background:#f7f1e3;color:#11271f; }
+.ed4-xmas .ed4-portrait { box-shadow:inset 0 0 0 1px #d9b86766; }
+.ed4-xmas .ed4-collection-link > span { color:#11271f; }
+.ed4-xmas .ed4-collection-link:hover > span { color:#a3222f; }
+.ed4-snow { position:absolute;inset:-40% 0 0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 32% 64%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 58% 30%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 76% 72%,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 88% 12%,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 44% 88%,#fff 50%,transparent 51%);
+  background-size:260px 260px;animation:ed4-snow 22s linear infinite; }
+@keyframes ed4-snow { to { transform:translateY(40%); } }
+@media(max-width:767px) {
+  .ed4-ribbon-wrap { width:calc(100% - 24px);margin-top:12px; }
+  .ed4-xmas-star { width:18px;height:18px;margin-bottom:4px; }
+  .ed4-xmas .ed4-copy .ed4-eyebrow { margin-bottom:6px;font-size:7px; }
+  .ed4-xmas-count { font-size:7px;margin:0 0 6px;letter-spacing:.1em; }
+}
+@media(prefers-reduced-motion:reduce) { .ed4-snow { animation:none; } }

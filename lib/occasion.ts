@@ -126,3 +126,28 @@ export function roman(n: number) {
   for (const [v, s] of ROMAN) while (n >= v) (out += s), (n -= v);
   return out;
 }
+
+/**
+ * A built-in occasion for `?occasion=` previews when the CRM has no row for it
+ * yet, so the look can be reviewed before the dates are entered.
+ */
+export function previewFallback(preview: string, today = todayInPalestine()): Occasion | null {
+  if (preview !== "christmas") return null;
+  const year = Number(today.slice(0, 4));
+  return {
+    slug: "christmas",
+    name_ar: "الكريسماس",
+    name_en: "Christmas",
+    theme: "christmas",
+    occasion_date: `${year}-12-25`,
+    site_from: `${year}-12-01`,
+    site_to: `${year}-12-26`,
+    headline_ar: null,
+    headline_en: null,
+    flourish_ar: null,
+    flourish_en: null,
+    subline_ar: null,
+    subline_en: null,
+    cta_href: "/#pieces",
+  };
+}
