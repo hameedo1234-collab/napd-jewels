@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, DM_Sans, Montserrat, Instrument_Sans } from "next/font/google";
+import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, Alexandria } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
@@ -61,6 +61,9 @@ const pinyon = localFont({
   display: "swap",
   src: [{ path: "./fonts/PinyonScript-Regular.woff", weight: "400", style: "normal" }],
 });
+
+// Christmas Arabic display face (modern, clean).
+const xmasAr = Alexandria({ variable: "--font-xmas-ar", subsets: ["arabic", "latin"], weight: ["300", "500", "700"], display: "swap", preload: false });
 
 // Arabic faces: only downloaded when Arabic text is on the page.
 const arDisplay = localFont({
@@ -128,7 +131,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-occasion={occasion?.theme}>
       <body
-        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} antialiased bg-white min-h-screen flex flex-col`}
+        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} ${xmasAr.variable} antialiased bg-white min-h-screen flex flex-col`}
       >
         <LangProvider initial={lang}>
           <OccasionProvider initial={occasion}>

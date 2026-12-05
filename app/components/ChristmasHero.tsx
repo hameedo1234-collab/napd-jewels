@@ -1,24 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { productName, priceInfo, formatPrice, type ListingProduct } from "@/lib/productDisplay";
 import type { Occasion } from "@/lib/occasion";
 import OccasionCountdown from "./OccasionCountdown";
+import ChristmasLights from "./ChristmasLights";
 
 /**
- * The Christmas hero in a quiet luxury style: the shop's own product
- * photography, large, on the page white, cross-fading between featured
- * pieces; restrained type with a script "Merry Christmas" and one red rule.
- * The photo leans gently toward the pointer or finger.
+ * The Christmas hero: a black night scene with a tree of glowing lights,
+ * string lights across the top, snow and Santa's sleigh flying past
+ * (ChristmasLights + the sleigh), the greeting, and a gift card that
+ * cycles through real pieces from the shop with their Christmas prices.
  */
 export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; lang: "ar" | "en" }) {
   const ar = lang === "ar";
   const [pieces, setPieces] = useState<ListingProduct[]>([]);
   const [index, setIndex] = useState(0);
-  const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -34,81 +34,46 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
 
   useEffect(() => {
     if (pieces.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % pieces.length), 5200);
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % pieces.length), 4200);
     return () => window.clearInterval(id);
   }, [pieces.length]);
-
-  // a gentle lean toward the pointer or finger
-  useEffect(() => {
-    const el = stage.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty("--lx", `${(x * 14).toFixed(2)}px`);
-        el.style.setProperty("--ly", `${(y * 10).toFixed(2)}px`);
-        el.style.setProperty("--rx", `${(-y * 4).toFixed(2)}deg`);
-        el.style.setProperty("--ry", `${(x * 5).toFixed(2)}deg`);
-      });
-    };
-    const leave = () => { ["--lx", "--ly", "--rx", "--ry"].forEach((p) => el.style.setProperty(p, "0")); };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerleave", leave);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf); };
-  }, []);
 
   const current = pieces[index];
   const price = current ? priceInfo(current) : null;
 
   return (
-    <section id="occasion" className="xl-hero" aria-labelledby="ed4-title">
-      <div ref={stage} className="xl-hero-media">
-        <div className="xl-hero-frame">
-          {pieces.map((p, i) => (
-            <Image
-              key={p.id}
-              src={p.image_url || "/hero.jpeg"}
-              alt={i === index ? productName(p, lang) : ""}
-              aria-hidden={i !== index}
-              fill
-              priority={i === 0}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className={`xl-hero-img ${i === index ? "is-current" : ""}`}
-            />
-          ))}
+    <section id="occasion" className={`xn-hero ${ar ? "is-rtl" : "is-ltr"}`} aria-labelledby="ed4-title">
+      <ChristmasLights className="xn-canvas" rtl={ar} />
+      <div className="xn-sleigh" aria-hidden="true"><img src="/xmas/sleigh.png" alt="" width={796} height={226} /></div>
+
+      <div className="xn-copy" dir={ar ? "rtl" : "ltr"} lang={lang}>
+        <span className="xn-kicker">NAPD · CHRISTMAS {occasion.occasion_date.slice(0, 4)}</span>
+        <span className="xn-script" lang="en" dir="ltr">Merry Christmas</span>
+        <h1 id="ed4-title">{ar ? <>هدية بتضل <em>للعمر</em></> : <>THE GIFT <em>OF SILVER</em></>}</h1>
+        <p>{ar ? "فضة إسترلينية 925 ومويسانيت، مختارة قطعة قطعة. خصومات الكريسماس على قطع مختارة، وكل هدية بتوصل بعلبة نبض." : "Sterling silver 925 and moissanite, chosen piece by piece. Christmas prices on selected pieces, each one in the NAPD gift box."}</p>
+        <OccasionCountdown occasion={occasion} variant="inline" className="xn-count" />
+        <div className="xn-actions">
+          <Link href="#pieces" className="xn-button">{ar ? "تسوّقي هدايا الكريسماس" : "SHOP CHRISTMAS GIFTS"}</Link>
+          <a href="https://wa.me/972593255260" target="_blank" rel="noopener noreferrer" className="xn-link">{ar ? "اطلبي على واتساب" : "ORDER ON WHATSAPP"}</a>
         </div>
+
         {current && price && (
-          <Link href={`/product/${current.id}`} className="xl-hero-caption" dir={ar ? "rtl" : "ltr"} lang={lang}>
-            <span className="xl-hero-name">{productName(current, lang)}</span>
-            <span className="xl-hero-price">
-              <bdi>{formatPrice(price.final)}</bdi>
-              {price.hasDiscount && <s>{formatPrice(price.original)}</s>}
+          <Link href={`/product/${current.id}`} className="xn-gift" aria-label={productName(current, lang)}>
+            <span className="xn-gift-photo">
+              {pieces.map((p, i) => (
+                <Image key={p.id} src={p.image_url || "/hero.jpeg"} alt="" fill sizes="96px" priority={i === 0} className={i === index ? "is-current" : ""} />
+              ))}
+            </span>
+            <span className="xn-gift-text">
+              <span className="xn-gift-label">{ar ? "هدية الكريسماس" : "CHRISTMAS GIFT"}</span>
+              <span className="xn-gift-name">{productName(current, lang)}</span>
+              <span className="xn-gift-price">
+                <bdi>{formatPrice(price.final)}</bdi>
+                {price.hasDiscount && <s>{formatPrice(price.original)}</s>}
+              </span>
             </span>
           </Link>
         )}
-        {pieces.length > 1 && (
-          <div className="xl-hero-dots" role="tablist" aria-label={ar ? "القطع" : "Pieces"}>
-            {pieces.map((p, i) => (
-              <button key={p.id} type="button" role="tab" aria-selected={i === index} aria-label={productName(p, lang)} onClick={() => setIndex(i)} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="xl-hero-copy" dir={ar ? "rtl" : "ltr"} lang={lang}>
-        <span className="xl-kicker">NAPD · CHRISTMAS {occasion.occasion_date.slice(0, 4)}</span>
-        <span className="xl-script" lang="en" dir="ltr">Merry Christmas</span>
-        <h1 id="ed4-title">{ar ? "هدية بتضل للعمر" : "THE GIFT OF SILVER"}</h1>
-        <span aria-hidden="true" className="xl-rule" />
-        <p>{ar ? "فضة إسترلينية 925 ومويسانيت، مختارة قطعة قطعة. عروض الكريسماس على قطع مختارة، وكل هدية بتوصل بعلبة نبض." : "Sterling silver 925 and moissanite, chosen piece by piece. Christmas prices on selected pieces, each one in the NAPD gift box."}</p>
-        <OccasionCountdown occasion={occasion} variant="inline" className="xl-count" />
-        <div className="xl-actions">
-          <Link href="#pieces" className="xl-button">{ar ? "تسوّقي هدايا الكريسماس" : "SHOP CHRISTMAS GIFTS"}</Link>
-          <a href="https://wa.me/972593255260" target="_blank" rel="noopener noreferrer" className="xl-link">{ar ? "اطلبي على واتساب" : "ORDER ON WHATSAPP"}</a>
-        </div>
       </div>
     </section>
   );
