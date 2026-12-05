@@ -190,7 +190,7 @@ html[lang] .xl-hero-copy[dir="rtl"] h1 { font-family:var(--font-ar-sans),sans-se
 .xm-band { position:relative;overflow:hidden;margin-top:12px;padding:clamp(76px,8vw,110px) 6% clamp(56px,7vw,96px);background:radial-gradient(70% 90% at 50% 100%,#6a0b18 0%,#2a0509 55%,#0b0607 100%);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;font-family:var(--font-montserrat),var(--font-ar-sans),sans-serif; }
 .ed4-page .xm-band .xm-band-script { font-family:var(--font-script),cursive;font-size:clamp(40px,4vw,60px);line-height:1;color:#fff;text-shadow:0 0 22px rgba(255,200,150,.35); }
 html[lang] .xm-band h2 { font-family:var(--font-montserrat),sans-serif;font-weight:400;font-size:clamp(15px,1.4vw,20px);letter-spacing:.46em !important;margin:16px 0 0; }
-html[lang] .xm-band[lang="ar"] h2 { font-family:var(--font-xmas-ar),var(--font-ar-sans),sans-serif;font-weight:700;letter-spacing:0 !important;font-size:clamp(24px,2.4vw,34px); }
+html[lang] .xm-band[lang="ar"] h2 { font-family:var(--font-xmas-ar),var(--font-ar-sans),sans-serif;font-weight:600;letter-spacing:0 !important;font-size:clamp(24px,2.4vw,34px); }
 .xm-rule { display:block;width:56px;height:1px;background:#ff2a43;box-shadow:0 0 10px #ff2a43;margin:26px 0; }
 .xm-band p { max-width:52ch;font-size:14px;line-height:2;color:#e3d6d3;margin:0 0 30px; }
 .xm-band .xm-pill { border-radius:0;background:#fff;color:#141010;min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0 40px;line-height:1; }
@@ -248,7 +248,7 @@ html[lang] .xm-band[lang="ar"] h2 { font-family:var(--font-xmas-ar),var(--font-a
 .ed4-page .xn-copy .xn-kicker { display:block;font:500 10.5px/1.6 var(--font-montserrat),sans-serif;letter-spacing:.5em;color:#d9b9a0; }
 .ed4-page .xn-copy .xn-script { display:block;font-family:var(--font-script),cursive;font-size:clamp(52px,5vw,84px);line-height:1.05;color:#fff;margin:18px 0 6px;text-shadow:0 0 24px rgba(255,200,150,.35); }
 html[lang] .xn-copy h1 { font-family:var(--font-montserrat),sans-serif;font-weight:300;font-size:clamp(22px,2.2vw,32px);letter-spacing:.32em !important;line-height:1.5;margin:0 0 18px;color:#fff; }
-html[lang] .xn-copy[dir="rtl"] h1 { font-family:var(--font-xmas-ar),sans-serif;font-weight:700;font-size:clamp(38px,4vw,62px);letter-spacing:0 !important;line-height:1.25; }
+html[lang] .xn-copy[dir="rtl"] h1 { font-family:var(--font-xmas-ar),sans-serif;font-weight:600;font-size:clamp(38px,4vw,62px);letter-spacing:0 !important;line-height:1.25; }
 .xn-copy h1 em { font-style:normal;color:#ff2a43;text-shadow:0 0 28px rgba(255,30,60,.45); }
 .ed4-page .xn-copy p { font-size:15px;line-height:2;color:#d8cfcc;max-width:42ch;margin:0 0 20px;font-weight:300; }
 .xn-copy[dir="ltr"] p { font-size:13.5px;letter-spacing:.03em; }

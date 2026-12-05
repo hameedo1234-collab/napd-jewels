@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, Alexandria } from "next/font/google";
+import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, El_Messiri } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
@@ -63,7 +63,7 @@ const pinyon = localFont({
 });
 
 // Christmas Arabic display face (modern, clean).
-const xmasAr = Alexandria({ variable: "--font-xmas-ar", subsets: ["arabic", "latin"], weight: ["300", "500", "700"], display: "swap", preload: false });
+const xmasAr = El_Messiri({ variable: "--font-xmas-ar", subsets: ["arabic", "latin"], weight: ["400", "500", "600"], display: "swap", preload: false });
 
 // Arabic faces: only downloaded when Arabic text is on the page.
 const arDisplay = localFont({
