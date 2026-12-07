@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Tilt from "./Tilt";
+import { Snowflake } from "./ChristmasArt";
 import SavePieceButton from "./SavePieceButton";
 import OccasionMotif from "./OccasionMotif";
 import { useLang } from "../context/LangContext";
@@ -78,14 +79,20 @@ export default function ProductCard({
           )}
         </div>
 
-        {occasion && (
+        {occasion && !(hasDiscount && occasion.theme === "christmas") && (
           <OccasionMotif
             motif={THEMES[occasion.theme]?.motif ?? "star"}
             strokeWidth={1.4}
             className="napd-card-motif absolute end-3 top-3 h-4 w-4 text-napd-accent"
           />
         )}
-        {hasDiscount && (
+        {hasDiscount && occasion?.theme === "christmas" ? (
+          <span className="xm-tag absolute start-0 top-3" lang={lang}>
+            <Snowflake className="xm-tag-flake" />
+            <span className="xm-tag-text">{lang === "ar" ? "خصم الكريسماس" : "CHRISTMAS SALE"}</span>
+            <bdi dir="ltr" className="xm-tag-pct">−{pct}%</bdi>
+          </span>
+        ) : hasDiscount && (
           <span className="napd-caps absolute start-3 top-3 bg-napd-ink px-2 py-1 text-[10px] tracking-[0.12em] text-napd-ivory tabular-nums">
             <bdi dir="ltr">−{pct}%</bdi>
           </span>

@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Heart, Search, ShoppingBag, X } from "lucide-react";
 import Header from "./Header";
+import OccasionRibbon from "./OccasionRibbon";
+import { useOccasion } from "../context/OccasionContext";
 import ProductCard from "./ProductCard";
 import { useCart } from "../context/CartContext";
 import { useLang } from "../context/LangContext";
@@ -16,6 +18,7 @@ import { useSavedPieces } from "@/lib/savedPieces";
 type Panel = "search" | "saved" | "about" | null;
 export default function ReferenceHeader() {
   const pathname = usePathname();
+  const occasion = useOccasion();
   const { cart } = useCart();
   const { lang, setLang, t } = useLang();
   const { isOwner } = useIsOwner();
@@ -40,6 +43,7 @@ export default function ReferenceHeader() {
   const count = cart.reduce((n, item) => n + item.quantity, 0);
   if (pathname !== "/") return <Header />;
   return <>
+    {occasion && <div className="ed4-ribbon-wrap"><OccasionRibbon /></div>}
     <div className="ed4-info-band" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}><span>{lang === "ar" ? "فضة إسترلينية 925 ومويسانيت" : "STERLING SILVER 925 & MOISSANITE"}</span><a href="https://wa.me/972593255260" target="_blank" rel="noopener noreferrer">{lang === "ar" ? "مساعدة بالاختيار؟ واتساب نبض" : "NEED A HAND? TALK TO NAPD"}</a></div>
     <header className="ed4-header" dir="ltr" lang="en">
       <nav className="ed4-header-links" aria-label="Main navigation"><Link href="/rings">Shop</Link><Link href="/#collection">Collections</Link><button type="button" onClick={(e) => open("about", e.currentTarget)}>About</button></nav>

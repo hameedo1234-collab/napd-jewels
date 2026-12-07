@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, DM_Sans, Montserrat, Instrument_Sans } from "next/font/google";
+import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, Tajawal, Ms_Madi, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
@@ -10,7 +10,7 @@ import { CartProvider } from "./context/CartContext";
 import { LangProvider } from "./context/LangContext";
 import { OccasionProvider } from "./context/OccasionContext";
 import { supabase } from "@/lib/supabase";
-import { OCCASION_COLUMNS, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
+import { OCCASION_COLUMNS, builtInOccasion, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
 import { cookies, headers } from "next/headers";
 import { detectLang, LANG_COOKIE } from "@/lib/i18n";
 
@@ -77,16 +77,18 @@ const arScript = localFont({
   src: [{ path: "./fonts/ar-ArefRuqaa-Bold.woff", weight: "700", style: "normal" }],
 });
 
-const arSans = localFont({
+// Arabic text face for the whole site (the owner's pick, 2026-12-07).
+const arSans = Tajawal({
   variable: "--font-ar-sans",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "700", "800"],
   display: "swap",
   preload: false,
-  src: [
-    { path: "./fonts/ar-Plex-Regular.woff", weight: "400", style: "normal" },
-    { path: "./fonts/ar-Plex-Medium.woff", weight: "500", style: "normal" },
-    { path: "./fonts/ar-Plex-SemiBold.woff", weight: "600", style: "normal" },
-  ],
 });
+
+// Christmas accents: signature script and a high-contrast serif for caps.
+const xmasScript = Ms_Madi({ variable: "--font-xmas-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const xmasSerif = Playfair_Display({ variable: "--font-xmas-serif", subsets: ["latin"], weight: ["500", "700"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: "NAPD Jewels",
@@ -95,18 +97,19 @@ export const metadata: Metadata = {
 
 /** The occasion whose storefront window includes today, if any. Never blocks the page. */
 async function currentOccasion(): Promise<Occasion | null> {
+  const today = todayInPalestine();
   try {
-    const today = todayInPalestine();
     const { data, error } = await supabase
       .from("occasions")
       .select(OCCASION_COLUMNS)
       .eq("site_enabled", true)
       .lte("site_from", today)
       .gte("site_to", today);
-    if (error || !data) return null;
-    return pickOccasion(data as Occasion[], today);
+    if (error || !data) return builtInOccasion(today);
+    // the CRM's occasions win; Christmas still shows in December without a row
+    return pickOccasion(data as Occasion[], today) ?? builtInOccasion(today);
   } catch {
-    return null;
+    return builtInOccasion(today);
   }
 }
 
@@ -127,7 +130,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-occasion={occasion?.theme}>
       <body
-        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} antialiased bg-white min-h-screen flex flex-col`}
+        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} ${xmasScript.variable} ${xmasSerif.variable} antialiased bg-white min-h-screen flex flex-col`}
       >
         <LangProvider initial={lang}>
           <OccasionProvider initial={occasion}>
