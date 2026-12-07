@@ -6,6 +6,7 @@ import Link from "next/link";
 import ReferenceArtwork from "./ReferenceArtwork";
 import CollectionRotation from "./CollectionRotation";
 import ChristmasHero from "./ChristmasHero";
+import ChristmasDoodles from "./ChristmasDoodles";
 import OccasionCountdown from "./OccasionCountdown";
 import { useOccasion } from "../context/OccasionContext";
 
@@ -28,6 +29,7 @@ export default function ReferenceHome() {
     </section>}
     <nav id="collection" className="ed4-collection-strip" aria-label="Shop by collection">{COLLECTIONS.map(({ ar: nameAr, name, href, region, category }) => <Link href={href} key={region} className="ed4-collection-link"><div className="ed4-collection-photo"><CollectionRotation category={category} label={ar ? nameAr : name} /></div><span lang={lang}>{ar ? nameAr : name}</span></Link>)}</nav>
     {xmas && occasion && <section className="xm-band" dir={ar ? "rtl" : "ltr"} lang={lang} aria-labelledby="xm-band-title">
+      <ChristmasDoodles className="xm-doodles" id="xm-doodles" />
       <span className="xm-band-script" lang="en" dir="ltr">Season&rsquo;s Gifts</span>
       <h2 id="xm-band-title">{ar ? "عروض الكريسماس" : "THE CHRISTMAS SALE"}</h2>
       <span aria-hidden="true" className="xm-rule" />

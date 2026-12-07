@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, El_Messiri } from "next/font/google";
+import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, Tajawal, Ms_Madi, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
@@ -62,9 +62,6 @@ const pinyon = localFont({
   src: [{ path: "./fonts/PinyonScript-Regular.woff", weight: "400", style: "normal" }],
 });
 
-// Christmas Arabic display face (modern, clean).
-const xmasAr = El_Messiri({ variable: "--font-xmas-ar", subsets: ["arabic", "latin"], weight: ["400", "500", "600"], display: "swap", preload: false });
-
 // Arabic faces: only downloaded when Arabic text is on the page.
 const arDisplay = localFont({
   variable: "--font-ar-display",
@@ -80,16 +77,18 @@ const arScript = localFont({
   src: [{ path: "./fonts/ar-ArefRuqaa-Bold.woff", weight: "700", style: "normal" }],
 });
 
-const arSans = localFont({
+// Arabic text face for the whole site (the owner's pick, 2026-12-07).
+const arSans = Tajawal({
   variable: "--font-ar-sans",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "700", "800"],
   display: "swap",
   preload: false,
-  src: [
-    { path: "./fonts/ar-Plex-Regular.woff", weight: "400", style: "normal" },
-    { path: "./fonts/ar-Plex-Medium.woff", weight: "500", style: "normal" },
-    { path: "./fonts/ar-Plex-SemiBold.woff", weight: "600", style: "normal" },
-  ],
 });
+
+// Christmas accents: signature script and a high-contrast serif for caps.
+const xmasScript = Ms_Madi({ variable: "--font-xmas-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const xmasSerif = Playfair_Display({ variable: "--font-xmas-serif", subsets: ["latin"], weight: ["500", "700"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: "NAPD Jewels",
@@ -131,7 +130,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-occasion={occasion?.theme}>
       <body
-        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} ${xmasAr.variable} antialiased bg-white min-h-screen flex flex-col`}
+        className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} ${xmasScript.variable} ${xmasSerif.variable} antialiased bg-white min-h-screen flex flex-col`}
       >
         <LangProvider initial={lang}>
           <OccasionProvider initial={occasion}>
