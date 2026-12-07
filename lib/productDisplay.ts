@@ -96,9 +96,9 @@ const GENERIC_TITLES_AR: Record<string, string> = {
   BRACELETES: "سوار فضة",
   BRACELET: "سوار فضة",
   EARRINGS: "أقراط فضة",
-  MOISSANITE: "خاتم مويسانيت",
-  "MOISSANITE RING": "خاتم مويسانيت",
-  "MIOSSANITE RING": "خاتم مويسانيت",
+  MOISSANITE: "خاتم موزنايت",
+  "MOISSANITE RING": "خاتم موزنايت",
+  "MIOSSANITE RING": "خاتم موزنايت",
 };
 
 /** The product's name in the visitor's language. */

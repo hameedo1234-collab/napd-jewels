@@ -152,8 +152,8 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
             </span>
           )}
           <h1 id="ed4-title">{ar ? "عروض الكريسماس" : "THE CHRISTMAS SALE"}</h1>
-          <p>{ar ? "فضة إسترلينية 925 ومويسانيت بخصومات لحد ليلة الميلاد. كل هدية بتوصل بعلبة نبض." : "Sterling silver 925 and moissanite, on sale until Christmas Eve. Every gift arrives in the NAPD box."}</p>
-          <Link href="#pieces" className="xv-pill">{ar ? "تسوّقي الآن" : "SHOP NOW"}</Link>
+          <p>{ar ? "فضة إسترلينية عيار 925 وأحجار موزنايت بأسعار خاصة حتى ليلة الميلاد، وتصل كل هدية في علبة نبض الفاخرة." : "Sterling silver 925 and moissanite, on sale until Christmas Eve. Every gift arrives in the NAPD box."}</p>
+          <Link href="#pieces" className="xv-pill">{ar ? "تسوّق الآن" : "SHOP NOW"}</Link>
           <OccasionCountdown occasion={occasion} variant="inline" className="xv-count" />
         </div>
       </div>

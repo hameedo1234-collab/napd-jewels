@@ -26,7 +26,7 @@ function CollectionTile({ collection }: { collection: (typeof COLLECTIONS)[numbe
         <span className="editorial-collection-number" dir="ltr">/{collection.number}</span>
       </div>
       <div className="editorial-collection-label"><h3>{t(collection.label)}</h3><ArrowUpRight size={22} strokeWidth={1.25} aria-hidden="true" className="napd-flip" /></div>
-      <p>{lang === "ar" ? "اكتشفي التشكيلة" : "DISCOVER THE COLLECTION"}</p>
+      <p>{lang === "ar" ? "اكتشف التشكيلة" : "DISCOVER THE COLLECTION"}</p>
     </Link>
   );
 }
@@ -35,7 +35,7 @@ export default function EditorialCollections() {
   const { lang } = useLang();
   return (
     <section id="collection" className="editorial-collections" aria-labelledby="collection-heading">
-      <div className="editorial-section-top"><p className="editorial-kicker">{lang === "ar" ? "اختاري بطريقتك" : "FIND YOUR SIGNATURE"}</p><span dir="ltr">925 / NAPD</span></div>
+      <div className="editorial-section-top"><p className="editorial-kicker">{lang === "ar" ? "اختر بأسلوبك" : "FIND YOUR SIGNATURE"}</p><span dir="ltr">925 / NAPD</span></div>
       <h2 id="collection-heading" className="editorial-section-title">{lang === "ar" ? "كل قطعة، حضور." : "YOUR EVERYDAY. ELEVATED."}</h2>
       <div className="editorial-collection-grid">{COLLECTIONS.map((collection) => <CollectionTile key={collection.name} collection={collection} />)}</div>
     </section>
