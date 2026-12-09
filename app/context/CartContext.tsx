@@ -1,11 +1,17 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { launchPrice, useLaunchSale } from "@/lib/launchSale";
 
 export type CartItem = {
   id: string;
   name: string;
+  /** Price to pay now (the launch sale's extra 10% included while it runs). */
   price: number;
+  /** Price before the launch sale, as stored. */
+  basePrice?: number;
+  /** Original price before any discount (the launch sale takes 10% of it). */
+  listPrice?: number;
   image: string;
   quantity: number;
   size?: string;
@@ -28,18 +34,31 @@ function sameLine(a: { id: string; size?: string }, b: { id: string; size?: stri
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  // stored items keep their regular price; the launch sale is applied on read
+  const [stored, setCart] = useState<CartItem[]>([]);
+  const { active: launch } = useLaunchSale();
+  const cart = useMemo(
+    () =>
+      stored.map((item) => ({
+        ...item,
+        basePrice: item.price,
+        price: launchPrice(item.price, item.listPrice, launch),
+      })),
+    [stored, launch]
+  );
 
   useEffect(() => {
-    const stored = localStorage.getItem("cart");
-    if (stored) setCart(JSON.parse(stored));
+    const saved = localStorage.getItem("cart");
+    if (saved) setCart(JSON.parse(saved));
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+    localStorage.setItem("cart", JSON.stringify(stored));
+  }, [stored]);
 
-  const addToCart = (item: Omit<CartItem, "quantity">) => {
+  const addToCart = (raw: Omit<CartItem, "quantity">) => {
+    const item = { ...raw, price: raw.basePrice ?? raw.price };
+    delete (item as Partial<CartItem>).basePrice;
     setCart((prev) => {
       const existing = prev.find((p) => sameLine(p, item));
       if (existing) {

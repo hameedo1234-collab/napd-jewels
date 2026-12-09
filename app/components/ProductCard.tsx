@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import Tilt from "./Tilt";
 import { Snowflake } from "./ChristmasArt";
 import SavePieceButton from "./SavePieceButton";
+import { LaunchSaleChip } from "./LaunchSale";
+import { useLaunchSale } from "@/lib/launchSale";
 import OccasionMotif from "./OccasionMotif";
 import { useLang } from "../context/LangContext";
 import { useOccasion } from "../context/OccasionContext";
@@ -43,7 +45,8 @@ export default function ProductCard({
     };
   }, [product.id, product.image_url]);
   const name = productName(product, lang);
-  const { hasDiscount, pct, original, final } = priceInfo(product);
+  const { active: launch } = useLaunchSale();
+  const { hasDiscount, pct, original, final } = priceInfo(product, launch);
 
   return (
     <div className={`ed4-product-wrap relative ${className}`}>
@@ -116,6 +119,7 @@ export default function ProductCard({
             </span>
           )}
         </p>
+        <LaunchSaleChip />
       </div>
     </Link>
     <SavePieceButton id={product.id} name={name} />

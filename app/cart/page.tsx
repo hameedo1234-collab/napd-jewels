@@ -62,7 +62,7 @@ export default function CartPage() {
                   {t("pdp.ringSize")}: {item.size}
                 </div>
               ) : null}
-              <div className="mt-1.5 text-[13px] tracking-[0.12em] text-napd-ink/60 tabular-nums">₪ {item.price}</div>
+              <div className="mt-1.5 text-[13px] tracking-[0.12em] text-napd-ink/60 tabular-nums"><bdi dir="ltr">₪ {item.price}</bdi>{item.basePrice && item.basePrice > item.price ? <s className="ms-3 text-napd-muted/70"><bdi dir="ltr">₪ {item.basePrice}</bdi></s> : null}</div>
             </div>
 
             {/* Qty */}

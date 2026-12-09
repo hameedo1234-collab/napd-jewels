@@ -1,5 +1,8 @@
 "use client";
 
+import { launchPrice, useLaunchSale } from "@/lib/launchSale";
+import { LaunchSalePanel } from "@/app/components/LaunchSale";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -215,11 +218,17 @@ export default function ProductDetailsClient({ id }: { id: string }) {
 
   const basePriceNumber = useMemo(() => Number(product?.price || 0), [product?.price]);
 
+  // price before the launch sale (what the cart stores)
   const finalPriceNumber = useMemo(() => {
     if (!product) return 0;
     if (!hasDiscount) return Number(product.price || 0);
     return Number(product.final_price ?? product.price ?? 0);
   }, [product, hasDiscount]);
+
+  // what the customer pays now (an extra 10% off while the launch sale runs)
+  const { active: launch } = useLaunchSale();
+  const payNow = launchPrice(finalPriceNumber, basePriceNumber, launch);
+  const showStrike = hasDiscount || payNow < basePriceNumber;
 
   const inStock = useMemo(() => {
     if (!product) return false;
@@ -256,10 +265,14 @@ export default function ProductDetailsClient({ id }: { id: string }) {
     const en = displayTitle(product?.title);
     const shown = product ? productName(product, lang) : en;
     const piece = lang === "ar" && shown !== en ? `${shown} (${en})` : en;
-    const priceLine = hasDiscount
-      ? `${t("wa.price")}: ${formatMoney(finalPriceNumber)} (${t("wa.before")}: ${formatMoney(
+    const priceLine = showStrike
+      ? `${t("wa.price")}: ${formatMoney(payNow)} (${t("wa.before")}: ${formatMoney(
           basePriceNumber
-        )}, ${t("wa.discount")}: ${product?.discount_percentage || 0}%)`
+        )}, ${t("wa.discount")}: ${
+          launch
+            ? (hasDiscount ? Number(product?.discount_percentage || 0) : 0) + 10
+            : product?.discount_percentage || 0
+        }%)`
       : `${t("wa.price")}: ${formatMoney(basePriceNumber)}`;
 
     const sizeLine = isRing && size ? `\n${t("wa.size")}: ${size}` : "";
@@ -280,6 +293,9 @@ ${t("wa.link")}: ${productUrl}`;
     hasDiscount,
     finalPriceNumber,
     basePriceNumber,
+    payNow,
+    showStrike,
+    launch,
     isRing,
     size,
   ]);
@@ -303,6 +319,7 @@ ${t("wa.link")}: ${productUrl}`;
         id: product.id,
         name: displayTitle(product.title),
         price: finalPriceNumber,
+        listPrice: basePriceNumber,
         image: activeImage,
         size: isRing && size ? size : undefined,
       });
@@ -313,7 +330,8 @@ ${t("wa.link")}: ${productUrl}`;
     return parameters.some((p) => (p.value || "").trim());
   }, [parameters]);
 
-  const pct = Number(product?.discount_percentage || 0);
+  const ownPct = hasDiscount ? Number(product?.discount_percentage || 0) : 0;
+  const pct = launch ? ownPct + 10 : ownPct;
   const lowStock = inStock && maxQty > 0 && maxQty <= 2;
 
   return (
@@ -394,7 +412,7 @@ ${t("wa.link")}: ${productUrl}`;
                     className="object-contain mix-blend-multiply"
                   />
                 </div>
-                {hasDiscount && (
+                {showStrike && (
                   <span className="absolute start-4 top-4 rounded-sm bg-napd-ink px-2 py-1 text-[11px] font-medium tracking-[0.08em] text-napd-ivory tabular-nums">
                     <bdi dir="ltr">−{pct}%</bdi>
                   </span>
@@ -445,14 +463,15 @@ ${t("wa.link")}: ${productUrl}`;
 
               <div className="mt-6 flex items-baseline gap-3 tabular-nums">
                 <p className="text-[1.35rem] tracking-[0.12em] text-napd-ink">
-                  {formatMoney(finalPriceNumber)}
+                  {formatMoney(payNow)}
                 </p>
-                {hasDiscount && (
+                {showStrike && (
                   <p className="text-base text-napd-muted line-through">
                     {formatMoney(basePriceNumber)}
                   </p>
                 )}
               </div>
+              <LaunchSalePanel />
 
               <p className="mt-3 flex items-center gap-2 text-[13px] text-napd-muted">
                 <span
