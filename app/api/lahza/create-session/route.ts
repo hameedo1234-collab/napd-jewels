@@ -30,7 +30,7 @@ export async function POST(req: Request) {
         email,
         mobile,
         reference,
-        callback_url: "https://napd-jewels.vercel.app/payment-success",
+        callback_url: "https://napd.ps/payment-success",
         metadata: JSON.stringify({
           source: "napd-jewels",
           payment_method: "card",
