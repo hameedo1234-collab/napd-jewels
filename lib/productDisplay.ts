@@ -43,11 +43,19 @@ export function formatPrice(n: number) {
   return `₪${shekel.format(Number(n || 0))}`;
 }
 
-export function priceInfo(p: ListingProduct) {
-  const pct = Number(p.discount_percentage || 0);
-  const hasDiscount = Boolean(p.has_discount) && pct > 0;
-  const final = hasDiscount ? Number(p.final_price ?? p.price) : Number(p.price);
-  return { hasDiscount, pct, original: Number(p.price), final };
+/**
+ * Listing price. With `launch` on (the 48-hour launch sale), the discount goes
+ * up by 10 points of the original price (15% → 25%, none → 10%).
+ */
+export function priceInfo(p: ListingProduct, launch = false) {
+  const basePct = Number(p.discount_percentage || 0);
+  const baseDiscount = Boolean(p.has_discount) && basePct > 0;
+  const original = Number(p.price);
+  const current = baseDiscount ? Number(p.final_price ?? p.price) : original;
+  if (!launch) return { hasDiscount: baseDiscount, pct: basePct, original, final: current };
+  const final = Math.max(0, Math.round(current - original * 0.1));
+  const pct = (baseDiscount ? basePct : 0) + 10;
+  return { hasDiscount: final < original, pct, original, final };
 }
 
 // Many products were saved with only their category as the title

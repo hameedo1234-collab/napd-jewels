@@ -1,5 +1,7 @@
 "use client";
 
+import { useLaunchSale } from "@/lib/launchSale";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,6 +15,7 @@ import MaskHeading from "./MaskHeading";
 
 /** The vitrine continues below the hero: every Moissanite piece in its own niche. */
 export default function MoissaniteEdit() {
+  const { active: launch } = useLaunchSale();
   const { items, loading } = useCollection("MOISSANITE");
   const { lang, t } = useLang();
   if (!loading && items.length === 0) return null;
@@ -48,7 +51,7 @@ export default function MoissaniteEdit() {
               </div>
             ))
           : items.map((p, i) => {
-              const { final, original, hasDiscount } = priceInfo(p);
+              const { final, original, hasDiscount } = priceInfo(p, launch);
               return (
                 <Reveal
                   key={p.id}

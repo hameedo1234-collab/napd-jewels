@@ -1,5 +1,7 @@
 "use client";
 
+import { launchSaleActive } from "@/lib/launchSale";
+import { CheckoutFestive } from "@/app/components/LaunchSale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -111,6 +113,7 @@ export default function CheckoutPage() {
         `Delivery Area: ${deliveryArea}`,
         `Payment Method: ${paymentMethodLabel}`,
         mail ? `Email: ${mail}` : null,
+        launchSaleActive() ? "Launch sale: extra 10% off applied" : null,
       ].filter(Boolean);
 
       const { data: orderId, error } = await supabase.rpc(
@@ -202,6 +205,12 @@ export default function CheckoutPage() {
       ) : null}
 
       <div className="max-w-5xl mx-auto p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <CheckoutFestive
+          saved={cart.reduce(
+            (n: number, i: any) => n + (Number(i.basePrice ?? i.price) - Number(i.price)) * Number(i.quantity),
+            0
+          )}
+        />
         <div className="border border-black/10 rounded-2xl p-6">
           <h1 className="text-3xl font-serif mb-6">Checkout</h1>
 

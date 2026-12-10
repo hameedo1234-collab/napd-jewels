@@ -1,3 +1,4 @@
+import { LaunchSaleBar } from "./components/LaunchSale";
 import type { Metadata } from "next";
 import { Cinzel, DM_Sans, Montserrat, Instrument_Sans, Tajawal, Ms_Madi, Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
@@ -135,6 +136,7 @@ export default async function RootLayout({
         <LangProvider initial={lang}>
           <OccasionProvider initial={occasion}>
             <CartProvider>
+              <LaunchSaleBar />
               <Header />
               <main className="flex-1">{children}</main>
               <Footer />

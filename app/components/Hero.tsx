@@ -1,5 +1,7 @@
 "use client";
 
+import { useLaunchSale } from "@/lib/launchSale";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -20,6 +22,7 @@ const ROTATE_MS = 5200;
 const MAX_PIECES = 6;
 
 export default function Hero() {
+  const { active: launch } = useLaunchSale();
   const occasion = useOccasion();
   const { items: moissanite, loading: loadingHouse } = useCollection("MOISSANITE");
   // during an occasion the niche shows the collection its campaign leads to
@@ -73,7 +76,7 @@ export default function Hero() {
   }, []);
 
   const current = pieces[active];
-  const price = current ? priceInfo(current) : null;
+  const price = current ? priceInfo(current, launch) : null;
 
   return (
     <section

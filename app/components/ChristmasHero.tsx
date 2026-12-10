@@ -1,5 +1,7 @@
 "use client";
 
+import { useLaunchSale } from "@/lib/launchSale";
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +19,7 @@ import ChristmasDoodles from "./ChristmasDoodles";
  * discount ("UP TO n% SALE") and a red pill button.
  */
 export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; lang: "ar" | "en" }) {
+  const { active: launch } = useLaunchSale();
   const ar = lang === "ar";
   const [pieces, setPieces] = useState<ListingProduct[]>([]);
   const [index, setIndex] = useState(0);
@@ -73,7 +76,7 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
   }, []);
 
   const current = pieces[index];
-  const price = current ? priceInfo(current) : null;
+  const price = current ? priceInfo(current, launch) : null;
 
   return (
     <section id="occasion" className="xv-hero" aria-labelledby="ed4-title">
@@ -147,7 +150,7 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
           {maxPct > 0 && (
             <span className="xv-offer" lang="en" dir="ltr">
               <span className="xv-upto">UP TO</span>
-              <b>{maxPct}%</b>
+              <b>{maxPct + (launch ? 10 : 0)}%</b>
               <span className="xv-sale">SALE</span>
             </span>
           )}
