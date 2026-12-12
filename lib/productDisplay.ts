@@ -15,7 +15,14 @@ export type ListingProduct = {
   is_featured?: boolean | null;
   featured_at?: string | null;
   title_ar?: string | null;
+  /** Readable URL path, e.g. "rings/oval-solitaire-ring-12" (DB trigger). */
+  path?: string | null;
 };
+
+/** Link to a product page: the readable path when the DB has one. */
+export function productHref(p: { id: string; path?: string | null }): string {
+  return p.path ? `/${p.path}` : `/product/${p.id}`;
+}
 
 /** Owner-picked pieces first (in the order they were picked), then newest. */
 export function homepageOrder(a: ListingProduct, b: ListingProduct) {

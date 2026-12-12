@@ -90,7 +90,7 @@ export default function HomeSections() {
           supabase
             .from("products")
             .select(
-              "id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,category_id,created_at,is_active,quantity,is_featured,featured_at"
+              "id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,category_id,created_at,is_active,quantity,is_featured,featured_at,path"
             )
             .eq("is_active", true)
             .order("created_at", { ascending: false }),
