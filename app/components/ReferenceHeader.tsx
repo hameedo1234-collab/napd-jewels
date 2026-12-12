@@ -33,7 +33,7 @@ export default function ReferenceHeader() {
   useEffect(() => {
     if (panel !== "search" && panel !== "saved") return;
     let alive = true;
-    supabase.from("products").select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity").eq("is_active", true).gt("quantity", 0).order("created_at", { ascending: false })
+    supabase.from("products").select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,path").eq("is_active", true).gt("quantity", 0).order("created_at", { ascending: false })
       .then(({ data, error }) => { if (alive) { setProducts((data as ListingProduct[]) || []); setStatus(error ? "error" : "ready"); } });
     return () => { alive = false; };
   }, [panel]);

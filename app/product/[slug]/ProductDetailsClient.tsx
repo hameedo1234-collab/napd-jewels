@@ -31,6 +31,7 @@ type DbProduct = {
   is_active: boolean | null;
   created_at: string;
   category_id: string;
+  path?: string | null;
   categories?: { name: string } | { name: string }[] | null;
 };
 
@@ -103,7 +104,11 @@ export default function ProductDetailsClient({ id }: { id: string }) {
   // لازم تضيف في .env.local:
   // NEXT_PUBLIC_SITE_URL=http://localhost:3000
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-  const productUrl = `${siteUrl}/product/${safeId}`;
+  // The slug is either a readable path ("oval-solitaire-ring-12", via the
+  // /<category>/<slug> rewrite) or an old /product/<uuid> link.
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(safeId);
+  const refNo = isUuid ? null : (safeId.match(/(\d+)$/) || [])[1] || null;
+  const productUrl = `${siteUrl}/${product?.path ?? `product/${safeId}`}`;
 
   useEffect(() => {
     let mounted = true;
@@ -116,27 +121,30 @@ export default function ProductDetailsClient({ id }: { id: string }) {
 
       setLoading(true);
 
+      let prodQuery = supabase
+        .from("products")
+        .select(
+          "id,title,title_ar,price,quantity,has_discount,discount_percentage,final_price,image_url,is_active,created_at,category_id,path,categories(name)"
+        );
+      prodQuery = isUuid
+        ? prodQuery.eq("id", safeId)
+        : prodQuery.eq("ref_no", refNo ? Number(refNo) : -1);
+      const { data: prod, error: prodErr } = await prodQuery.single();
+      const productId = (prod as DbProduct | null)?.id ?? "00000000-0000-0000-0000-000000000000";
+
       const [
-        { data: prod, error: prodErr },
         { data: imgs, error: imgsErr },
         { data: params, error: paramsErr },
       ] = await Promise.all([
         supabase
-          .from("products")
-          .select(
-            "id,title,title_ar,price,quantity,has_discount,discount_percentage,final_price,image_url,is_active,created_at,category_id,categories(name)"
-          )
-          .eq("id", safeId)
-          .single(),
-        supabase
           .from("product_images")
           .select("id,product_id,image_url,sort_order,created_at")
-          .eq("product_id", safeId)
+          .eq("product_id", productId)
           .order("sort_order", { ascending: true }),
         supabase
           .from("product_parameters")
           .select("id,product_id,key,value,sort_order,created_at,updated_at")
-          .eq("product_id", safeId)
+          .eq("product_id", productId)
           .order("sort_order", { ascending: true }),
       ]);
 
@@ -152,6 +160,12 @@ export default function ProductDetailsClient({ id }: { id: string }) {
       }
 
       setProduct((prod as DbProduct) || null);
+
+      // Old /product/<uuid> links (and renamed pieces) move to the readable URL.
+      const path = (prod as DbProduct | null)?.path;
+      if (path && window.location.pathname !== `/${path}`) {
+        window.history.replaceState(window.history.state, "", `/${path}${window.location.search}`);
+      }
       setSize(null);
       setSizeTouched(false);
 

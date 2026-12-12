@@ -19,7 +19,7 @@ export default function StorefrontPieces() {
     async function load() {
       try {
         const { data, error } = await supabase.from("products")
-          .select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,is_featured,featured_at")
+          .select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,is_featured,featured_at,path")
           .eq("is_active", true).gt("quantity", 0)
           .order("is_featured", { ascending: false, nullsFirst: false })
           .order("featured_at", { ascending: true, nullsFirst: false })
