@@ -16,7 +16,7 @@ type PaymentMethod = "cod" | "card";
 const SHIPPING: Record<DeliveryArea, number> = {
   "West Bank": 20,
   Jerusalem: 30,
-  Inside: 60,
+  Inside: 70,
 };
 
 function formatMoney(n: number) {
@@ -245,7 +245,7 @@ export default function CheckoutPage() {
             >
               <option value="West Bank">West Bank (+20 ₪)</option>
               <option value="Jerusalem">Jerusalem (+30 ₪)</option>
-              <option value="Inside">Inside (+60 ₪)</option>
+              <option value="Inside">Inside (+70 ₪)</option>
             </select>
 
             <input
