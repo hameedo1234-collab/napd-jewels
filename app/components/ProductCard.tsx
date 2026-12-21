@@ -18,6 +18,7 @@ import {
   formatPrice,
   priceInfo,
   type ListingProduct,
+  productHref,
 } from "@/lib/productDisplay";
 
 type Props = {
@@ -51,7 +52,7 @@ export default function ProductCard({
   return (
     <div className={`ed4-product-wrap relative ${className}`}>
     <Link
-      href={`/product/${product.id}`}
+      href={productHref(product)}
       className="napd-card group block rounded-md focus-visible:outline-none"
     >
       <Tilt max={6} lift={6}>

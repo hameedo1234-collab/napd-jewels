@@ -9,7 +9,7 @@ import { ArrowDown, ArrowRight, MessageCircle } from "lucide-react";
 import GoldDust from "./GoldDust";
 import Tilt from "./Tilt";
 import { useCollection } from "@/lib/useCollection";
-import { formatPrice, priceInfo, productName } from "@/lib/productDisplay";
+import { formatPrice, priceInfo, productName, productHref } from "@/lib/productDisplay";
 import { useLang } from "../context/LangContext";
 import { useOccasion } from "../context/OccasionContext";
 import OccasionMotif, { motifPattern } from "./OccasionMotif";
@@ -164,7 +164,7 @@ export default function Hero() {
                 )}
               </span>
               <Link
-                href={current ? `/product/${current.id}` : occasion?.cta_href || "/moissanite"}
+                href={current ? productHref(current) : occasion?.cta_href || "/moissanite"}
                 className="napd-niche napd-arch-reveal relative block aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[4px] bg-white"
                 aria-label={current ? `${t("hero.view")} ${name(current)}` : t("hero.edit")}
               >

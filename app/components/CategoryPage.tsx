@@ -50,7 +50,7 @@ export default function CategoryPage({ dbName, title }: Props) {
       const { data, error } = await supabase
         .from("products")
         .select(
-          "id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity"
+          "id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,path"
         )
         .eq("category_id", category.id)
         .eq("is_active", true)
