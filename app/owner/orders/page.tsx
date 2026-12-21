@@ -13,6 +13,7 @@ type DbOrder = {
 
   customer_name: string | null;
   customer_phone: string | null;
+  notes?: string | null;
   city: string | null;
   address: string | null;
 
@@ -113,7 +114,7 @@ export default function OwnerOrdersPage() {
     const { data, error } = await supabase
       .from("orders")
       .select(
-        "id, created_at, status, customer_name, customer_phone, city, address, total"
+        "id, created_at, status, customer_name, customer_phone, notes, city, address, total"
       )
       .order("created_at", { ascending: false });
 
@@ -449,6 +450,10 @@ export default function OwnerOrdersPage() {
                     </div>
                     <div className="text-xs text-black/50 mt-1">
                       {o.customer_phone || "-"}
+                      {(() => {
+                        const second = o.notes?.match(/Phone 2:\s*([^|]+)/)?.[1]?.trim();
+                        return second ? ` • ${second}` : null;
+                      })()}
                     </div>
                     <div className="text-xs text-black/50">
                       {(o.city || "-") + (o.address ? ` • ${o.address}` : "")}

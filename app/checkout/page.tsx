@@ -47,6 +47,7 @@ export default function CheckoutPage() {
     useState<DeliveryArea>("West Bank");
   const [address, setAddress] = useState("");
   const [mobile, setMobile] = useState("");
+  const [mobile2, setMobile2] = useState("");
   const [paymentMethod, setPaymentMethod] =
     useState<PaymentMethod>("cod");
 
@@ -83,16 +84,13 @@ export default function CheckoutPage() {
     const city = cityName.trim();
     const addr = address.trim();
     const phone = mobile.trim();
+    const phone2 = mobile2.trim();
 
     if (!name || !city || !addr || !phone) {
       setErrorMsg("Please fill all required fields.");
       return;
     }
 
-    if (paymentMethod === "card" && !mail) {
-      setErrorMsg("Please enter your email for card payment.");
-      return;
-    }
 
     try {
       setSubmitting(true);
@@ -112,6 +110,7 @@ export default function CheckoutPage() {
       const notesLines = [
         `Delivery Area: ${deliveryArea}`,
         `Payment Method: ${paymentMethodLabel}`,
+        phone2 ? `Phone 2: ${phone2}` : null,
         mail ? `Email: ${mail}` : null,
         launchSaleActive() ? "Launch sale: extra 10% off applied" : null,
       ].filter(Boolean);
@@ -159,7 +158,9 @@ export default function CheckoutPage() {
         },
         body: JSON.stringify({
           amount: amountInAgorot,
-          email: mail,
+          // Email is optional for the customer; Lahza needs one, so the
+          // shop's own address stands in when it is left empty.
+          email: mail || "info@napd.ps",
           mobile: phone,
           reference,
           orderId,
@@ -225,7 +226,8 @@ export default function CheckoutPage() {
             <input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email Address"
+              placeholder="Email Address (optional)"
+              type="email"
               className="w-full border border-black/15 rounded-xl p-3"
             />
 
@@ -259,6 +261,15 @@ export default function CheckoutPage() {
               value={mobile}
               onChange={(e) => setMobile(e.target.value)}
               placeholder="Mobile Number"
+              type="tel"
+              className="w-full border border-black/15 rounded-xl p-3"
+            />
+
+            <input
+              value={mobile2}
+              onChange={(e) => setMobile2(e.target.value)}
+              placeholder="Second Mobile Number (optional)"
+              type="tel"
               className="w-full border border-black/15 rounded-xl p-3"
             />
 
