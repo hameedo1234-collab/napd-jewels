@@ -132,7 +132,7 @@ export function roman(n: number) {
   return out;
 }
 
-/** Christmas as a built-in occasion (1–26 December), used when the CRM has no row. */
+/** Christmas as a built-in occasion (1–31 December), used when the CRM has no row. */
 export function builtInChristmas(today = todayInPalestine()): Occasion {
   const year = Number(today.slice(0, 4));
   return {
@@ -142,7 +142,7 @@ export function builtInChristmas(today = todayInPalestine()): Occasion {
     theme: "christmas",
     occasion_date: `${year}-12-25`,
     site_from: `${year}-12-01`,
-    site_to: `${year}-12-26`,
+    site_to: `${year}-12-31`,
     headline_ar: null,
     headline_en: null,
     flourish_ar: null,
