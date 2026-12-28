@@ -74,6 +74,7 @@ const GENERIC_TITLES: Record<string, string> = {
   MOISSANITE: "Moissanite Ring",
   "MOISSANITE RING": "Moissanite Ring",
   "MIOSSANITE RING": "Moissanite Ring",
+  MIOSSANITE: "Moissanite Ring",
 };
 
 function titleCase(s: string) {
@@ -107,6 +108,7 @@ const GENERIC_TITLES_AR: Record<string, string> = {
   MOISSANITE: "خاتم موزنايت",
   "MOISSANITE RING": "خاتم موزنايت",
   "MIOSSANITE RING": "خاتم موزنايت",
+  MIOSSANITE: "خاتم موزنايت",
 };
 
 /** The product's name in the visitor's language. */

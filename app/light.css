@@ -81,12 +81,9 @@ html[lang="en"] .lx-menu nav a { font-size: clamp(34px,9.4vw,64px); }
 .lx-tile.is-wide > a { height: 290px; }
 .lx-tile-media { --p: .5; position: absolute; inset: -9% 0; transform: translateY(calc((var(--p) - .5) * -13%)); }
 .lx-tile-media img { transition: scale 1.2s var(--lx-out), opacity 1s ease; }
-.has-photo .lx-tile-media > img { object-fit: cover; object-position: 50% 46%; }
-.lx-tile .napd-rotation { aspect-ratio: auto; background: var(--lx-stone); }
-.lx-tile .napd-rotation-image { padding: 15% 12% 20%; }
-.lx-tile .has-photo::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
-.lx-tile-label { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 21px; font-weight: 500; }
-.has-photo .lx-tile-label { color: #fff; }
+.lx-tile-media > img { object-fit: cover; object-position: 50% 46%; }
+.lx-tile > a::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+.lx-tile-label { position: absolute; z-index: 1; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 21px; font-weight: 500; color: #fff; }
 
 /* moissanite: pinned, the ring comes closer while the words change */
 .lx-scene { --p: 0; position: relative; height: 320vh; margin-top: clamp(60px,8vw,120px); background: var(--lx-sand); }
@@ -166,7 +163,6 @@ html[data-look="light"] .editorial-category-heading h1 { font: 300 clamp(48px,8v
   .lx-tiles { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-top: 40px; }
   .lx-tile > a, .lx-tile.is-wide > a { height: clamp(280px,24vw,400px); }
   .lx-tile.is-wide { grid-column: span 2; } .lx-tile:first-child { grid-row: span 2; } .lx-tile.is-wide:first-child > a { height: calc(clamp(280px,24vw,400px) * 2 + 16px); }
-  .lx-tile .napd-rotation-image { padding: 34px 20px 64px; }
   .lx-tile-label { font-size: 26px; padding: 20px 24px; }
   .lx-scene-ring { width: min(56vw,84svh); top: 37%; transform: translate(-50%,-50%) scale(calc(.9 + var(--p) * .42)); }
   .lx-grid, html[data-look="light"] :is(.ed4-pieces-grid,.editorial-category-grid) { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 48px 16px; }

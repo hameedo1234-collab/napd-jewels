@@ -6,16 +6,15 @@ import { useRef } from "react";
 import { useCollection } from "@/lib/useCollection";
 import { useScrollProgress } from "@/lib/motion";
 import { useLang } from "../../context/LangContext";
-import CollectionRotation from "../CollectionRotation";
 import ProductCard, { ProductCardSkeleton } from "../ProductCard";
 import StorefrontPieces from "../StorefrontPieces";
 import Rise, { Words } from "./Rise";
 
 const TILES = [
-  { ar: "خواتم", en: "Rings", href: "/rings", category: "RINGS", photo: "/light/rings.jpg", wide: true },
-  { ar: "سلاسل", en: "Necklaces", href: "/chains", category: "CHAINS" },
-  { ar: "أقراط", en: "Earrings", href: "/earrings", category: "EARRINGS" },
-  { ar: "أساور", en: "Bracelets", href: "/bracelets", category: "BRACELETS", wide: true },
+  { ar: "خواتم", en: "Rings", href: "/rings", photo: "/light/rings.jpg", wide: true },
+  { ar: "سلاسل", en: "Necklaces", href: "/chains", photo: "/light/necklaces.jpg" },
+  { ar: "أقراط", en: "Earrings", href: "/earrings", photo: "/light/earrings.jpg" },
+  { ar: "أساور", en: "Bracelets", href: "/bracelets", photo: "/light/bracelets.jpg", wide: true },
 ] as const;
 
 export default function LightHome() {
@@ -68,12 +67,11 @@ function Tile({ tile, ar, delay }: { tile: (typeof TILES)[number]; ar: boolean; 
   const ref = useRef<HTMLDivElement>(null);
   useScrollProgress(ref, "through");
   const label = ar ? tile.ar : tile.en;
-  const photo = "photo" in tile ? tile.photo : null;
   return (
     <Rise as="unveil" delay={delay} className={"wide" in tile ? "lx-tile is-wide" : "lx-tile"}>
-      <Link href={tile.href} className={photo ? "has-photo" : undefined}>
+      <Link href={tile.href}>
         <div ref={ref} className="lx-tile-media">
-          {photo ? <Image src={photo} alt="" fill sizes="(min-width: 900px) 50vw, 100vw" /> : <CollectionRotation category={tile.category} label="" />}
+          <Image src={tile.photo} alt="" fill sizes="(min-width: 900px) 50vw, 100vw" />
         </div>
         <span className="lx-tile-label">{label}<Arrow /></span>
       </Link>
