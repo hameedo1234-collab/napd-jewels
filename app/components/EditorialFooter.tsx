@@ -4,11 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Instagram, Facebook, Phone, ArrowUpRight } from "lucide-react";
 import { useLang } from "../context/LangContext";
+import { useOccasion } from "../context/OccasionContext";
+import { isLight } from "@/lib/occasion";
+import LightFooter from "./light/LightFooter";
 
 export default function EditorialFooter() {
   const { lang, t } = useLang();
   const pathname = usePathname();
   const ar = lang === "ar";
+  const occasion = useOccasion();
+  if (isLight(occasion) && !pathname.startsWith("/owner")) return <LightFooter />;
   if (pathname === "/") return null;
   return (
     <footer className="editorial-footer">

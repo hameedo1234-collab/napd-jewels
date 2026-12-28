@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
-import { OCCASION_COLUMNS, previewFallback, type Occasion } from "@/lib/occasion";
+import { OCCASION_COLUMNS, isLight, previewFallback, type Occasion } from "@/lib/occasion";
 
 const OccasionContext = createContext<Occasion | null>(null);
 
@@ -18,6 +18,11 @@ export function OccasionProvider({ initial, children }: { initial: Occasion | nu
     // only plain slugs, so the value can't change the filter
     if (!preview || !/^[a-z0-9_-]{1,40}$/.test(preview)) return;
     let cancelled = false;
+    // ?occasion=none shows the everyday look while an occasion is live
+    if (preview === "none") {
+      setOccasion(null);
+      return;
+    }
     supabase
       .from("occasions")
       .select(OCCASION_COLUMNS)
@@ -40,6 +45,8 @@ export function OccasionProvider({ initial, children }: { initial: Occasion | nu
     const root = document.documentElement;
     if (occasion) root.dataset.occasion = occasion.theme;
     else delete root.dataset.occasion;
+    if (isLight(occasion)) root.dataset.look = "light";
+    else delete root.dataset.look;
   }, [occasion]);
 
   return <OccasionContext.Provider value={occasion}>{children}</OccasionContext.Provider>;

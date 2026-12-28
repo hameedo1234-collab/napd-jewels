@@ -88,6 +88,11 @@ export function occasionText(o: Occasion, lang: Lang) {
   };
 }
 
+/** The everyday look dresses the site whenever Christmas does not. */
+export function isLight(o: Occasion | null) {
+  return o?.theme !== "christmas";
+}
+
 /** The collection an occasion leads to, from its CTA path (e.g. "/sets" → "SETS"). */
 const CATEGORY_BY_PATH: Record<string, string> = {
   "/moissanite": "MOISSANITE",

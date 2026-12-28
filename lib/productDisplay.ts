@@ -116,7 +116,8 @@ export function productName(
 ) {
   if (lang === "ar") {
     const ar = (p.title_ar || "").trim();
-    if (ar) return ar;
+    // the owner writes moissanite as "موزنايت" everywhere
+    if (ar) return ar.replace(/مويسانيت/g, "موزنايت");
     const key = (p.title || "").trim().toUpperCase().replace(/\s+/g, " ");
     if (GENERIC_TITLES_AR[key]) return GENERIC_TITLES_AR[key];
   }
