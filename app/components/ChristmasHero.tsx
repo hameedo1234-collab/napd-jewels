@@ -1,6 +1,6 @@
 "use client";
 
-import { useLaunchSale } from "@/lib/launchSale";
+import { LAUNCH_SALE, useLaunchSale } from "@/lib/launchSale";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -150,7 +150,7 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
           {maxPct > 0 && (
             <span className="xv-offer" lang="en" dir="ltr">
               <span className="xv-upto">UP TO</span>
-              <b>{maxPct + (launch ? 10 : 0)}%</b>
+              <b>{maxPct + (launch ? LAUNCH_SALE.extra : 0)}%</b>
               <span className="xv-sale">SALE</span>
             </span>
           )}

@@ -2,14 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-// Launch sale for napd.ps, 48 hours from the launch reel: every piece's
-// discount goes up by 10 points (15% → 25%, no discount → 10%), then each
-// piece returns to its own discount. Palestine time (UTC+2 in December).
-export const LAUNCH_SALE = {
-  start: Date.parse("2026-12-10T20:00:00+02:00"),
-  end: Date.parse("2026-12-12T20:00:00+02:00"),
-  extra: 10, // percentage points of the original price
-};
+import { LAUNCH_SALE } from "./saleConfig";
+export { LAUNCH_SALE };
 
 // `?launch=preview` shows the sale before it starts (for checking the look);
 // the flag lasts for the browser tab only.

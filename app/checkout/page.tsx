@@ -1,6 +1,6 @@
 "use client";
 
-import { launchSaleActive } from "@/lib/launchSale";
+import { LAUNCH_SALE, launchSaleActive } from "@/lib/launchSale";
 import { CheckoutFestive } from "@/app/components/LaunchSale";
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -112,7 +112,7 @@ export default function CheckoutPage() {
         `Payment Method: ${paymentMethodLabel}`,
         phone2 ? `Phone 2: ${phone2}` : null,
         mail ? `Email: ${mail}` : null,
-        launchSaleActive() ? "Launch sale: extra 10% off applied" : null,
+        launchSaleActive() ? `${LAUNCH_SALE.name.en}: extra ${LAUNCH_SALE.extra}% off applied` : null,
       ].filter(Boolean);
 
       const { data: orderId, error } = await supabase.rpc(

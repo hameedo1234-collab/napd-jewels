@@ -1,5 +1,7 @@
 // Shared display helpers for product listings (homepage + category pages).
 
+import { LAUNCH_SALE } from "./saleConfig";
+
 export type ListingProduct = {
   id: string;
   title: string;
@@ -54,7 +56,7 @@ export function priceInfo(p: ListingProduct, launch = false) {
   const current = baseDiscount ? Number(p.final_price ?? p.price) : original;
   if (!launch) return { hasDiscount: baseDiscount, pct: basePct, original, final: current };
   const final = Math.max(0, Math.round(current - original * 0.1));
-  const pct = (baseDiscount ? basePct : 0) + 10;
+  const pct = (baseDiscount ? basePct : 0) + LAUNCH_SALE.extra;
   return { hasDiscount: final < original, pct, original, final };
 }
 
