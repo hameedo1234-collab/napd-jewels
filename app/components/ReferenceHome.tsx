@@ -9,6 +9,8 @@ import ChristmasHero from "./ChristmasHero";
 import ChristmasDoodles from "./ChristmasDoodles";
 import OccasionCountdown from "./OccasionCountdown";
 import { useOccasion } from "../context/OccasionContext";
+import { isLight } from "@/lib/occasion";
+import LightHome from "./light/LightHome";
 
 const COLLECTIONS = [
   { ar: "خواتم", name: "Rings", href: "/rings", region: "rings", category: "RINGS" },
@@ -22,6 +24,7 @@ export default function ReferenceHome() {
   const ar = lang === "ar";
   const occasion = useOccasion();
   const xmas = occasion?.theme === "christmas";
+  if (isLight(occasion)) return <LightHome />;
   return <div className={xmas ? "ed4-page ed4-xmas" : "ed4-page"} lang="en" dir="ltr">
     {xmas && occasion ? <ChristmasHero occasion={occasion} lang={lang} /> : <section className="ed4-hero" aria-labelledby="ed4-title">
       <div className="ed4-portrait"><ReferenceArtwork region="hero" label="NAPD monochrome jewelry editorial portrait" /></div>

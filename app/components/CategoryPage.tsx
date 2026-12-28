@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import { useIsOwner } from "@/lib/useIsOwner";
 import { inStock, type ListingProduct } from "@/lib/productDisplay";
 import ProductCard, { ProductCardSkeleton } from "./ProductCard";
+import Rise from "./light/Rise";
 import { useLang } from "../context/LangContext";
 import { piecesLabel, type DictKey } from "@/lib/i18n";
 import { OccasionDivider } from "./OccasionOrnament";
@@ -123,12 +124,10 @@ export default function CategoryPage({ dbName, title }: Props) {
         </div>
       ) : (
         <div className="editorial-category-grid napd-tab-panel grid grid-cols-2 gap-x-5 gap-y-14 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4 xl:grid-cols-5">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              sizes="(min-width: 1024px) 270px, (min-width: 768px) 30vw, 45vw"
-            />
+          {products.map((product, i) => (
+            <Rise key={product.id} delay={(i % 4) * 70}>
+              <ProductCard product={product} sizes="(min-width: 1024px) 270px, (min-width: 768px) 30vw, 45vw" />
+            </Rise>
           ))}
         </div>
       )}
