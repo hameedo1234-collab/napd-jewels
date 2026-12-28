@@ -76,6 +76,7 @@ const GENERIC_TITLES: Record<string, string> = {
   MOISSANITE: "Moissanite Ring",
   "MOISSANITE RING": "Moissanite Ring",
   "MIOSSANITE RING": "Moissanite Ring",
+  MIOSSANITE: "Moissanite Ring",
 };
 
 function titleCase(s: string) {
@@ -109,6 +110,7 @@ const GENERIC_TITLES_AR: Record<string, string> = {
   MOISSANITE: "خاتم موزنايت",
   "MOISSANITE RING": "خاتم موزنايت",
   "MIOSSANITE RING": "خاتم موزنايت",
+  MIOSSANITE: "خاتم موزنايت",
 };
 
 /** The product's name in the visitor's language. */
@@ -118,7 +120,8 @@ export function productName(
 ) {
   if (lang === "ar") {
     const ar = (p.title_ar || "").trim();
-    if (ar) return ar;
+    // the owner writes moissanite as "موزنايت" everywhere
+    if (ar) return ar.replace(/مويسانيت/g, "موزنايت");
     const key = (p.title || "").trim().toUpperCase().replace(/\s+/g, " ");
     if (GENERIC_TITLES_AR[key]) return GENERIC_TITLES_AR[key];
   }

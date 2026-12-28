@@ -5,13 +5,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
 import "./reference.css";
+import "./light.css";
 import Header from "./components/ReferenceHeader";
 import Footer from "./components/EditorialFooter";
 import { CartProvider } from "./context/CartContext";
 import { LangProvider } from "./context/LangContext";
 import { OccasionProvider } from "./context/OccasionContext";
 import { supabase } from "@/lib/supabase";
-import { OCCASION_COLUMNS, builtInOccasion, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
+import { OCCASION_COLUMNS, builtInOccasion, isLight, pickOccasion, todayInPalestine, type Occasion } from "@/lib/occasion";
 import { cookies, headers } from "next/headers";
 import { detectLang, LANG_COOKIE } from "@/lib/i18n";
 
@@ -129,7 +130,7 @@ export default async function RootLayout({
   );
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-occasion={occasion?.theme}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-occasion={occasion?.theme} data-look={isLight(occasion) ? "light" : undefined}>
       <body
         className={`${instrument.variable} ${montserrat.variable} ${cinzel.variable} ${dmSans.variable} ${cormorant.variable} ${bodoni.variable} ${pinyon.variable} ${arDisplay.variable} ${arScript.variable} ${arSans.variable} ${xmasScript.variable} ${xmasSerif.variable} antialiased bg-white min-h-screen flex flex-col`}
       >
