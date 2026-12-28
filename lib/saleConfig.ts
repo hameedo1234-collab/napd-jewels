@@ -5,7 +5,7 @@
 export const LAUNCH_SALE = {
   start: Date.parse("2026-12-29T20:00:00+02:00"),
   end: Date.parse("2027-01-01T00:00:00+02:00"),
-  extra: 10, // percentage points of the original price
+  extra: 15, // percentage points of the original price
   name: { ar: "عرض نهاية السنة", en: "YEAR-END OFFER" },
   tagline: {
     ar: "خصومات أكبر على جميع القطع حتى نهاية السنة فقط",

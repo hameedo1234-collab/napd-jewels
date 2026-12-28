@@ -25,7 +25,7 @@ export function launchSaleActive(now = Date.now()) {
 }
 
 /**
- * Price during the launch sale: the current price minus another 10% of the
+ * Price during the launch sale: the current price minus another LAUNCH_SALE.extra % of the
  * original price, rounded to a whole shekel.
  */
 export function launchPrice(current: number, original: number | undefined, active: boolean) {
