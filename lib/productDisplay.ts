@@ -1,5 +1,7 @@
 // Shared display helpers for product listings (homepage + category pages).
 
+import { LAUNCH_SALE } from "./saleConfig";
+
 export type ListingProduct = {
   id: string;
   title: string;
@@ -45,7 +47,7 @@ export function formatPrice(n: number) {
 
 /**
  * Listing price. With `launch` on (the 48-hour launch sale), the discount goes
- * up by 10 points of the original price (15% → 25%, none → 10%).
+ * up by LAUNCH_SALE.extra points of the original price (e.g. 15% → 30%).
  */
 export function priceInfo(p: ListingProduct, launch = false) {
   const basePct = Number(p.discount_percentage || 0);
@@ -53,8 +55,8 @@ export function priceInfo(p: ListingProduct, launch = false) {
   const original = Number(p.price);
   const current = baseDiscount ? Number(p.final_price ?? p.price) : original;
   if (!launch) return { hasDiscount: baseDiscount, pct: basePct, original, final: current };
-  const final = Math.max(0, Math.round(current - original * 0.1));
-  const pct = (baseDiscount ? basePct : 0) + 10;
+  const final = Math.max(0, Math.round(current - (original * LAUNCH_SALE.extra) / 100));
+  const pct = (baseDiscount ? basePct : 0) + LAUNCH_SALE.extra;
   return { hasDiscount: final < original, pct, original, final };
 }
 

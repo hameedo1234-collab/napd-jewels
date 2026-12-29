@@ -1,6 +1,6 @@
 "use client";
 
-import { launchPrice, useLaunchSale } from "@/lib/launchSale";
+import { LAUNCH_SALE, launchPrice, useLaunchSale } from "@/lib/launchSale";
 import { LaunchSalePanel } from "@/app/components/LaunchSale";
 
 import Image from "next/image";
@@ -270,7 +270,7 @@ export default function ProductDetailsClient({ id }: { id: string }) {
           basePriceNumber
         )}, ${t("wa.discount")}: ${
           launch
-            ? (hasDiscount ? Number(product?.discount_percentage || 0) : 0) + 10
+            ? (hasDiscount ? Number(product?.discount_percentage || 0) : 0) + LAUNCH_SALE.extra
             : product?.discount_percentage || 0
         }%)`
       : `${t("wa.price")}: ${formatMoney(basePriceNumber)}`;
@@ -331,7 +331,7 @@ ${t("wa.link")}: ${productUrl}`;
   }, [parameters]);
 
   const ownPct = hasDiscount ? Number(product?.discount_percentage || 0) : 0;
-  const pct = launch ? ownPct + 10 : ownPct;
+  const pct = launch ? ownPct + LAUNCH_SALE.extra : ownPct;
   const lowStock = inStock && maxQty > 0 && maxQty <= 2;
 
   return (

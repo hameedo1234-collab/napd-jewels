@@ -6,11 +6,11 @@ import { launchPrice, useLaunchSale } from "@/lib/launchSale";
 export type CartItem = {
   id: string;
   name: string;
-  /** Price to pay now (the launch sale's extra 10% included while it runs). */
+  /** Price to pay now (the timed sale's extra discount included while it runs). */
   price: number;
   /** Price before the launch sale, as stored. */
   basePrice?: number;
-  /** Original price before any discount (the launch sale takes 10% of it). */
+  /** Original price before any discount (the timed sale takes LAUNCH_SALE.extra % of it). */
   listPrice?: number;
   image: string;
   quantity: number;

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLang } from "../context/LangContext";
 import ChristmasDoodles from "./ChristmasDoodles";
-import { pad2, splitTime, useLaunchSale } from "@/lib/launchSale";
+import { LAUNCH_SALE, pad2, splitTime, useLaunchSale } from "@/lib/launchSale";
 
 function Clock({ msLeft, className = "" }: { msLeft: number; className?: string }) {
   const { h, m, s } = splitTime(msLeft);
@@ -22,9 +22,9 @@ export function LaunchSaleBar() {
   const ar = lang === "ar";
   return (
     <Link href="/rings" className="ls-bar" lang={lang} dir={ar ? "rtl" : "ltr"}>
-      <span className="ls-bar-tag">{ar ? "عرض الافتتاح" : "LAUNCH OFFER"}</span>
+      <span className="ls-bar-tag">{ar ? LAUNCH_SALE.name.ar : LAUNCH_SALE.name.en}</span>
       <span className="ls-bar-text">
-        {ar ? "خصومات أكبر على جميع القطع لمدة 48 ساعة فقط" : "Bigger discounts on every piece, 48 hours only"}
+        {ar ? LAUNCH_SALE.tagline.ar : LAUNCH_SALE.tagline.en}
       </span>
       <span className="ls-bar-sep" aria-hidden="true" />
       <span className="ls-bar-left">
@@ -58,7 +58,7 @@ export function LaunchSalePanel() {
   return (
     <div className="ls-panel" lang={lang} dir={ar ? "rtl" : "ltr"}>
       <p className="ls-panel-title">
-        {ar ? "عرض الافتتاح: الخصم الإضافي مُطبَّق على السعر" : "Launch offer: the extra discount is already applied"}
+        {ar ? `${LAUNCH_SALE.name.ar}: الخصم الإضافي مُطبَّق على السعر` : "The extra discount is already applied"}
       </p>
       <p className="ls-panel-sub">
         {ar ? "يعود السعر إلى قيمته الأصلية بعد" : "The price returns to normal in"}
@@ -94,7 +94,7 @@ export function CheckoutFestive({ saved }: { saved: number }) {
       </p>
       {active && (
         <p className="ls-checkout-sale">
-          {ar ? "خصومات الافتتاح مُطبَّقة على طلبك" : "Launch discounts are applied to your order"}
+          {ar ? `خصومات ${LAUNCH_SALE.name.ar} مُطبَّقة على طلبك` : "The offer discounts are applied to your order"}
           {saved > 0 && (
             <>
               {" · "}
