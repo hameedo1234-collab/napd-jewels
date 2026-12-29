@@ -36,7 +36,7 @@ export default function ReferenceHome() {
       <span className="xm-band-script" lang="en" dir="ltr">Season&rsquo;s Gifts</span>
       <h2 id="xm-band-title">{ar ? "عروض الكريسماس" : "THE CHRISTMAS SALE"}</h2>
       <span aria-hidden="true" className="xm-rule" />
-      <p>{ar ? "خصومات على قطع مختارة من الفضة والموزنايت حتى ليلة الميلاد. تصل كل قطعة في علبة هدايا نبض، مع ضمان لمدة عام." : "Selected silver and moissanite pieces, reduced until Christmas Eve. Every piece arrives in the NAPD gift box, with a one-year warranty."}</p>
+      <p>{ar ? "خصومات على قطع مختارة من الفضة والموزنايت حتى نهاية السنة. تصل كل قطعة في علبة هدايا نبض، مع ضمان لمدة عام." : "Selected silver and moissanite pieces, reduced until the end of the year. Every piece arrives in the NAPD gift box, with a one-year warranty."}</p>
       <Link href="#pieces" className="xm-pill">{ar ? "تصفّح القطع المخفّضة" : "SEE THE REDUCED PIECES"}</Link>
     </section>}
     <StorefrontPieces />
