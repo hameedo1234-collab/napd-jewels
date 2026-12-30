@@ -7,6 +7,7 @@ import { useIsOwner } from "@/lib/useIsOwner";
 import { inStock, type ListingProduct } from "@/lib/productDisplay";
 import ProductCard, { ProductCardSkeleton } from "./ProductCard";
 import Rise from "./light/Rise";
+import RingSizer from "./RingSizer";
 import { useLang } from "../context/LangContext";
 import { piecesLabel, type DictKey } from "@/lib/i18n";
 import { OccasionDivider } from "./OccasionOrnament";
@@ -96,6 +97,11 @@ export default function CategoryPage({ dbName, title }: Props) {
           <p className="napd-caps mt-5 text-[10.5px] text-napd-muted tabular-nums">
             {piecesLabel(lang, products.length)}
           </p>
+        )}
+        {(dbName === "RINGS" || dbName === "MOISSANITE") && (
+          <div className="mt-5">
+            <RingSizer />
+          </div>
         )}
       </div>
 
