@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useCollection } from "@/lib/useCollection";
-import { formatPrice, priceInfo, productName } from "@/lib/productDisplay";
+import { formatPrice, priceInfo, productName, productHref } from "@/lib/productDisplay";
 import { useLang } from "../context/LangContext";
 import Reveal from "./Reveal";
 import Tilt from "./Tilt";
@@ -58,7 +58,7 @@ export default function MoissaniteEdit() {
                   delay={Math.min(i, 4) * 80}
                   className="w-[64vw] max-w-[260px] shrink-0 snap-start"
                 >
-                  <Link href={`/product/${p.id}`} className="napd-card group block">
+                  <Link href={productHref(p)} className="napd-card group block">
                     <Tilt max={9} lift={12}>
                     <div className="napd-card-media relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[4px] border border-napd-gold/25 bg-white">
                       <div className="absolute inset-[12%]">

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { productName, priceInfo, formatPrice, type ListingProduct } from "@/lib/productDisplay";
+import { productName, priceInfo, formatPrice, productHref, type ListingProduct } from "@/lib/productDisplay";
 import type { Occasion } from "@/lib/occasion";
 import OccasionCountdown from "./OccasionCountdown";
 import ChristmasDoodles from "./ChristmasDoodles";
@@ -29,7 +29,7 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
   useEffect(() => {
     let alive = true;
     supabase.from("products")
-      .select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,is_featured,featured_at")
+      .select("id,title,title_ar,price,final_price,has_discount,discount_percentage,image_url,created_at,quantity,is_featured,featured_at,path")
       .eq("is_active", true).gt("quantity", 0).not("image_url", "is", null)
       .order("has_discount", { ascending: false, nullsFirst: false })
       .order("is_featured", { ascending: false, nullsFirst: false })
@@ -132,7 +132,7 @@ export default function ChristmasHero({ occasion, lang }: { occasion: Occasion; 
             </div>
           </div>
           {current && price && (
-            <Link href={`/product/${current.id}`} className="xv-caption" dir={ar ? "rtl" : "ltr"} lang={lang}>
+            <Link href={productHref(current)} className="xv-caption" dir={ar ? "rtl" : "ltr"} lang={lang}>
               <span className="xv-caption-name">{productName(current, lang)}</span>
               <span className="xv-caption-price">
                 <bdi>{formatPrice(price.final)}</bdi>
