@@ -12,6 +12,7 @@ import { useIsOwner } from "@/lib/useIsOwner";
 import { displayTitle, formatPrice, productName } from "@/lib/productDisplay";
 import { useLang } from "../../context/LangContext";
 import { onlyLeftLabel, type DictKey } from "@/lib/i18n";
+import RingSizer from "@/app/components/RingSizer";
 import OccasionMotif from "@/app/components/OccasionMotif";
 import OccasionCountdown from "@/app/components/OccasionCountdown";
 import { useOccasion } from "@/app/context/OccasionContext";
@@ -523,6 +524,13 @@ ${t("wa.link")}: ${productUrl}`;
                       );
                     })}
                   </div>
+                  <RingSizer
+                    className="mt-4"
+                    onPick={(s) => {
+                      setSize(s);
+                      setSizeTouched(false);
+                    }}
+                  />
                 </div>
               )}
 
