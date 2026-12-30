@@ -33,6 +33,23 @@ const TYPICAL_PHONE = 6.0; // most phones land between 5.6 and 6.4
 const TYPICAL_IPAD = 5.2; // 264 ppi @2
 const TYPICAL_DESKTOP = 3.78; // CSS reference pixel (96 per inch)
 
+/**
+ * iOS Safari's page zoom (aA menu) and some in-app browsers scale CSS pixels
+ * without changing screen.width. On a width=device-width page the layout
+ * width then differs from the screen width by that factor.
+ */
+export function pageZoom(): number {
+  if (typeof window === "undefined") return 1;
+  const portrait = window.innerHeight >= window.innerWidth;
+  const screenW = portrait
+    ? Math.min(window.screen.width, window.screen.height)
+    : Math.max(window.screen.width, window.screen.height);
+  const layoutW = document.documentElement.clientWidth;
+  if (!layoutW || !screenW) return 1;
+  const z = screenW / layoutW;
+  return z > 0.5 && z < 2 && Math.abs(z - 1) > 0.02 ? z : 1;
+}
+
 export function screenScale(): ScreenScale {
   if (typeof window === "undefined") return { pxPerMm: TYPICAL_PHONE, exact: false };
   const ua = navigator.userAgent;
@@ -42,9 +59,10 @@ export function screenScale(): ScreenScale {
 
   if (/iPhone/.test(ua)) {
     const hit = IPHONES[`${w}x${h}@${dpr}`];
-    if (hit && hit !== "ambiguous") return { pxPerMm: fromPpi(hit.ppi, dpr, hit.down), exact: true };
+    const z = pageZoom();
+    if (hit && hit !== "ambiguous") return { pxPerMm: fromPpi(hit.ppi, dpr, hit.down) / z, exact: z === 1 };
     // unknown model or Display Zoom: modern iPhones are ~460 ppi @3
-    return { pxPerMm: dpr >= 3 ? fromPpi(460, 3) : fromPpi(326, 2), exact: false };
+    return { pxPerMm: (dpr >= 3 ? fromPpi(460, 3) : fromPpi(326, 2)) / z, exact: false };
   }
   const iPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (iPad) return { pxPerMm: TYPICAL_IPAD, exact: false };

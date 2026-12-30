@@ -18,8 +18,13 @@ const PILL =
   "block w-full rounded-full bg-[#111] py-4 text-center text-[12px] uppercase tracking-[0.2em] text-white active:opacity-80";
 const WHATSAPP_URL = "https://wa.me/972593255260";
 
+// What the shop's size number means. "diameter": size = inner diameter in mm
+// (17 = 17 mm). "israeli": the Israeli / Italian scale, size = inner
+// circumference in mm − 40 (17 = 57 mm around, 18.1 mm across).
+const SIZE_SYSTEM: "diameter" | "israeli" = "diameter";
+
 export function sizeFromDiameter(mm: number): number | null {
-  const s = Math.round(mm);
+  const s = SIZE_SYSTEM === "israeli" ? Math.round(Math.PI * mm - 40) : Math.round(mm);
   return SHOP_SIZES.includes(s) ? s : null;
 }
 
